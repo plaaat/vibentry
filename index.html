@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Viventry - Entry AI Vibe-Coding IDE</title>
+    <!-- Entry Styles -->
+    <link rel="stylesheet" href="/entryjs/dist/entry.css" />
+    <link rel="stylesheet" href="/entryjs/dist/entry-tool.css" />
+    <link rel="stylesheet" href="/entryjs/vendor/entry-lms.css" />
+  </head>
+  <body class="bg-slate-900 text-slate-100 antialiased h-screen w-screen overflow-hidden">
+    <div id="root" class="h-full w-full"></div>
+    <script>
+      window.PUBLIC_PATH_FOR_ENTRYJS = '/entryjs/dist/';
+    </script>
+    <!-- Language first -->
+    <script src="/entryjs/extern/lang/ko.js"></script>
+    <!-- CreateJS & core dependencies -->
+    <script src="/entryjs/vendor/preloadjs-0.6.0.min.js"></script>
+    <script src="/entryjs/vendor/easeljs-0.8.0.min.js"></script>
+    <script src="/entryjs/vendor/soundjs-0.6.0.min.js"></script>
+    <script src="/entryjs/vendor/flashaudioplugin-0.6.0.min.js"></script>
+    <script src="/entryjs/vendor/lodash.min.js"></script>
+    <script src="/entryjs/vendor/jquery.min.js"></script>
+    <script src="/entryjs/vendor/jquery-ui.min.js"></script>
+    <script src="/entryjs/vendor/velocity.min.js"></script>
+    <!-- CodeMirror for Python Text Coding -->
+    <script src="/entryjs/vendor/codemirror.js"></script>
+    <script src="/entryjs/vendor/show-hint.js"></script>
+    <script src="/entryjs/vendor/lint.js"></script>
+    <script src="/entryjs/vendor/active-line.js"></script>
+    <script src="/entryjs/vendor/javascript.js"></script>
+    <script src="/entryjs/vendor/javascript-hint.js"></script>
+    <script src="/entryjs/vendor/jshint.js"></script>
+    <script src="/entryjs/vendor/fuzzy.js"></script>
+    <script src="/entryjs/vendor/python.js"></script>
+    <!-- Entry extern utilities -->
+    <script src="/entryjs/extern/util/filbert.js"></script>
+    <script src="/entryjs/extern/util/CanvasInput.js"></script>
+    <script src="/entryjs/extern/util/ndgmr.Collision.js"></script>
+    <script src="/entryjs/extern/util/handle.js"></script>
+    <script src="/entryjs/extern/util/bignumber.min.js"></script>
+    <!-- React UMD for entry-lms & entry-tool -->
+    <script src="/entryjs/vendor/react.min.js"></script>
+    <script src="/entryjs/vendor/react-dom.min.js"></script>
+    <script src="/entryjs/vendor/socket.io.js"></script>
+    <script src="/entryjs/vendor/entry-lms.js"></script>
+    <script src="/entryjs/extern/util/static.js"></script>
+    <script src="/entryjs/dist/entry-tool.js"></script>
+    <script src="/entryjs/vendor/entry-paint.js"></script>
+    <script src="/entryjs/vendor/sound-editor.js"></script>
+    <script src="/entryjs/vendor/entry-video-legacy.js"></script>
+    <script src="/entryjs/dist/entry.js"></script>
+    <!-- React Application -->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

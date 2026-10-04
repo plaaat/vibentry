@@ -1,0 +1,45 @@
+{
+  "name": "viventry",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test:roundtrip": "tsx test_roundtrip.ts",
+    "test:e2e": "tsx test_e2e.ts"
+  },
+  "dependencies": {
+    "@entrylabs/entry": "^4.0.23",
+    "@entrylabs/tool": "^2.0.9",
+    "clsx": "^2.1.1",
+    "fflate": "^0.8.3",
+    "jquery": "^4.0.0",
+    "jquery-ui-dist": "^1.13.3",
+    "lucide-react": "^1.50.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwind-merge": "^3.7.0",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^24.13.3",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "playwright": "^1.63.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "core-js"
+    ]
+  }
+}
