@@ -1,10 +1,13 @@
 import { create } from 'zustand';
 import type {
+  AICacheInfo,
   AIPatchAction,
+  AssetModalType,
   ChatMessage,
   ConsoleErrorItem,
   EntryObject,
   EntryProject,
+  EntryScene,
   LLMSettings,
 } from '../types/entry';
 
@@ -13,11 +16,15 @@ interface EntryStoreState {
   isEntryReady: boolean;
   isRunning: boolean;
   currentProject: EntryProject | null;
+  scenes: EntryScene[];
+  selectedSceneId: string | null;
   objects: EntryObject[];
   selectedObjectId: string | null;
   workspaceMode: 'block' | 'python';
   consoleErrors: ConsoleErrorItem[];
   lastSyncTime: number;
+  isObjectLibraryOpen: boolean;
+  activeModalType: AssetModalType;
 
   // AI Chat & Vibe-Coding state
   messages: ChatMessage[];
@@ -29,9 +36,14 @@ interface EntryStoreState {
   setEntryReady: (ready: boolean) => void;
   setIsRunning: (running: boolean) => void;
   setCurrentProject: (project: EntryProject) => void;
+  setScenes: (scenes: EntryScene[]) => void;
+  setSelectedSceneId: (id: string | null) => void;
   setObjects: (objects: EntryObject[]) => void;
   setSelectedObjectId: (id: string | null) => void;
   setWorkspaceMode: (mode: 'block' | 'python') => void;
+  setObjectLibraryOpen: (open: boolean) => void;
+  openAssetModal: (type: NonNullable<AssetModalType>) => void;
+  closeAssetModal: () => void;
   addConsoleError: (error: { message: string; source?: string; blockId?: string; objectId?: string }) => void;
   clearConsoleErrors: () => void;
   setSidebarOpen: (open: boolean) => void;
@@ -42,6 +54,7 @@ interface EntryStoreState {
     content: string;
     patch?: AIPatchAction;
     isStreaming?: boolean;
+    cacheInfo?: AICacheInfo;
   }) => string;
   updateMessage: (id: string, updates: Partial<ChatMessage>) => void;
   clearMessages: () => void;
@@ -52,20 +65,43 @@ interface EntryStoreState {
 const DEFAULT_LLM_SETTINGS: LLMSettings = {
   provider: 'gemini',
   apiKey: '',
-  model: 'gemini-2.5-flash',
+  model: '',
   baseUrl: 'https://generativelanguage.googleapis.com',
   temperature: 0.2,
+  thinkingLevel: 'auto',
+  cacheMode: 'auto',
+  cacheTtlMinutes: 60,
+  autoExtendCache: true,
+  deleteCacheOnExit: false,
+};
+
+const getInitialLLMSettings = (): LLMSettings => {
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = localStorage.getItem('viventry_llm_settings');
+      if (saved) {
+        return { ...DEFAULT_LLM_SETTINGS, ...JSON.parse(saved) };
+      }
+    } catch {
+      // ignore error
+    }
+  }
+  return DEFAULT_LLM_SETTINGS;
 };
 
 export const useEntryStore = create<EntryStoreState>((set) => ({
   isEntryReady: false,
   isRunning: false,
   currentProject: null,
+  scenes: [],
+  selectedSceneId: null,
   objects: [],
   selectedObjectId: null,
   workspaceMode: 'block',
   consoleErrors: [],
   lastSyncTime: 0,
+  isObjectLibraryOpen: false,
+  activeModalType: null,
 
   messages: [
     {
@@ -77,7 +113,7 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
     },
   ],
   isGenerating: false,
-  llmSettings: DEFAULT_LLM_SETTINGS,
+  llmSettings: getInitialLLMSettings(),
   sidebarOpen: true,
 
   setEntryReady: (ready) => set({ isEntryReady: ready }),
@@ -85,12 +121,30 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
   setCurrentProject: (project) =>
     set({
       currentProject: project,
+      scenes: project.scenes || [],
       objects: project.objects || [],
       lastSyncTime: Date.now(),
     }),
+  setScenes: (scenes) => set({ scenes }),
+  setSelectedSceneId: (id) => set({ selectedSceneId: id }),
   setObjects: (objects) => set({ objects }),
   setSelectedObjectId: (id) => set({ selectedObjectId: id }),
   setWorkspaceMode: (mode) => set({ workspaceMode: mode }),
+  setObjectLibraryOpen: (open) =>
+    set((state) => ({
+      isObjectLibraryOpen: open,
+      activeModalType: open ? state.activeModalType || 'sprite' : null,
+    })),
+  openAssetModal: (type) =>
+    set({
+      activeModalType: type,
+      isObjectLibraryOpen: true,
+    }),
+  closeAssetModal: () =>
+    set({
+      activeModalType: null,
+      isObjectLibraryOpen: false,
+    }),
 
   addConsoleError: (err) =>
     set((state) => ({
@@ -141,7 +195,15 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
 
   setIsGenerating: (generating) => set({ isGenerating: generating }),
   setLLMSettings: (settings) =>
-    set((state) => ({
-      llmSettings: { ...state.llmSettings, ...settings },
-    })),
+    set((state) => {
+      const nextSettings = { ...state.llmSettings, ...settings };
+      if (typeof window !== 'undefined') {
+        try {
+          localStorage.setItem('viventry_llm_settings', JSON.stringify(nextSettings));
+        } catch {
+          // ignore
+        }
+      }
+      return { llmSettings: nextSettings };
+    }),
 }));

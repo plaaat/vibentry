@@ -222,7 +222,7 @@ export async function importEntFile(fileBuffer: ArrayBuffer): Promise<{
 /**
  * Export current project to an .ent file (tar.gz) and trigger browser download
  */
-export async function exportEntFile(projectName = 'viventry_project'): Promise<Blob> {
+export async function exportEntFile(projectName = 'vibentry_project'): Promise<Blob> {
   const entry = (window as any).Entry;
   if (!entry || !entry.exportProject) {
     throw new Error('Entry 엔진이 준비되지 않았습니다.');

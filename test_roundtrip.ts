@@ -30,11 +30,11 @@ const sampleProject: EntryProject = {
       },
       script: [
         [
-          { type: 'when_run_button_click', x: 40, y: 50 },
+          { type: 'when_run_button_click', params: [null], x: 40, y: 50 },
           { type: 'repeat_basic', params: [10], statements: [[{ type: 'move_direction', params: [10] }]] },
         ],
         [
-          { type: 'when_some_key_pressed', params: [32], x: 40, y: 180 },
+          { type: 'when_some_key_pressed', params: [null, '32'], x: 40, y: 180 },
           { type: 'repeat_basic', params: [5], statements: [[{ type: 'change_y', params: [10] }]] },
         ],
       ],
