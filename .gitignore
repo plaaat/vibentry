@@ -26,3 +26,8 @@ dist-ssr
 mythink/*
 dist-electron
 release
+
+# Personal documents & transient E2E screenshots
+*.hwp
+*.hwpx
+vibentry-vibe-coded.png
