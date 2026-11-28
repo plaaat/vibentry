@@ -1,5 +1,5 @@
 /**
- * Viventry Built-in Offline Asset Catalog
+ * Vibentry Built-in Offline Asset Catalog
  * Contains rich SVG sprites, synthesized sound effects, expansion & AI block descriptors, and data tables.
  */
 

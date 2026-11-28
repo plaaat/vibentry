@@ -1,5 +1,5 @@
 /**
- * Viventry Python-like DSL -> EntryJS Block AST Translator & Algorithmic Layout Engine
+ * Vibentry Python-like DSL -> EntryJS Block AST Translator & Algorithmic Layout Engine
  *
  * Inspired by `mythink/scratch/build_ent.py` & `validate.py`:
  * 1. Allows the AI (or user) to write concise, readable Python/DSL code without worrying about
@@ -298,9 +298,9 @@ function resolveVariableId(nameOrId: string, ctx?: TranslationContext): string {
   const clean = String(nameOrId).trim().replace(/^['"]|['"]$/g, '');
   const allVars = [
     ...(ctx?.variables || []),
-    ...(ctx?.project?.variables?.filter((v) => v.variableType !== 'slide') || []),
+    ...(ctx?.project?.variables?.filter((v) => (v.variableType as string) !== 'list') || []),
   ];
-  const found = allVars.find((v) => v.id === clean || v.name === clean);
+  const found = allVars.find((v) => v.id === clean || v.name === clean || v.name?.trim() === clean);
   if (found?.id) return found.id;
   return clean;
 }
@@ -309,9 +309,10 @@ function resolveListId(nameOrId: string, ctx?: TranslationContext): string {
   const clean = String(nameOrId).trim().replace(/^['"]|['"]$/g, '');
   const allLists = [
     ...(ctx?.lists || []),
+    ...((ctx?.project as any)?.lists || []),
     ...((ctx?.project?.variables as any[])?.filter((v) => v.variableType === 'list') || []),
   ];
-  const found = allLists.find((l) => l.id === clean || l.name === clean);
+  const found = allLists.find((l) => l.id === clean || l.name === clean || l.name?.trim() === clean);
   if (found?.id) return found.id;
   return clean;
 }
@@ -322,7 +323,7 @@ function resolveMessageId(nameOrId: string, ctx?: TranslationContext): string {
     ...(ctx?.messages || []),
     ...(ctx?.project?.messages || []),
   ];
-  const found = allMsgs.find((m) => m.id === clean || m.name === clean);
+  const found = allMsgs.find((m) => m.id === clean || m.name === clean || m.name?.trim() === clean);
   if (found?.id) return found.id;
   return clean;
 }
@@ -333,8 +334,30 @@ function resolveSceneId(nameOrId: string, ctx?: TranslationContext): string {
     ...(ctx?.scenes || []),
     ...(ctx?.project?.scenes || []),
   ];
-  const found = allScenes.find((sc) => sc.id === clean || sc.name === clean);
+  const found = allScenes.find(
+    (sc) => sc.id === clean || sc.name === clean || sc.name?.trim() === clean
+  );
   if (found?.id) return found.id;
+
+  // Ordinal fallback (e.g., 'scene_1', '장면 2', '2단계') against ordered unique scenes
+  const uniqueScenes: Array<{ id: string; name: string }> = [];
+  const seenIds = new Set<string>();
+  for (const sc of allScenes) {
+    if (sc?.id && !seenIds.has(sc.id)) {
+      seenIds.add(sc.id);
+      uniqueScenes.push({ id: sc.id, name: sc.name });
+    }
+  }
+  const numMatch = clean.match(
+    /^(?:scene[_-\s]*|장면\s*|스테이지\s*|stage[_-\s]*)(\d+)(?:단계|장면)?$/i
+  ) || clean.match(/^(\d+)(?:단계|장면)$/);
+  if (numMatch) {
+    const idx = parseInt(numMatch[1], 10) - 1;
+    if (idx >= 0 && idx < uniqueScenes.length) {
+      return uniqueScenes[idx].id;
+    }
+  }
+
   return clean;
 }
 
@@ -1066,7 +1089,8 @@ function parseSimpleStatement(
 
     case 'remove_all_clone':
     case 'remove_all_cast':
-      return B('remove_all_cast', [null]);
+    case 'remove_all_clones':
+      return B('remove_all_clones', [null]);
 
     case 'cast':
     case 'send_signal':
@@ -1165,6 +1189,55 @@ function parseSimpleStatement(
   }
 }
 
+export interface DslCompilationResult {
+  threads: EntryThread[];
+  errors: string[];
+  warnings: string[];
+}
+
+function inspectLineDelimiters(text: string, lineNo: number): string | null {
+  let inQuote: string | null = null;
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQuote) {
+      if (ch === inQuote && text[i - 1] !== '\\') {
+        inQuote = null;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      inQuote = ch;
+    } else if (ch === '(') {
+      parenDepth++;
+    } else if (ch === ')') {
+      parenDepth--;
+      if (parenDepth < 0) return `줄 ${lineNo}: 닫는 소괄호 ')'가 여분으로 있습니다.`;
+    } else if (ch === '[') {
+      bracketDepth++;
+    } else if (ch === ']') {
+      bracketDepth--;
+      if (bracketDepth < 0) return `줄 ${lineNo}: 닫는 대괄호 ']'가 여분으로 있습니다.`;
+    } else if (ch === '{') {
+      braceDepth++;
+    } else if (ch === '}') {
+      braceDepth--;
+      if (braceDepth < 0) return `줄 ${lineNo}: 닫는 중괄호 '}'가 여분으로 있습니다.`;
+    }
+  }
+
+  if (inQuote !== null) {
+    return `줄 ${lineNo}: 문자열 따옴표(${inQuote})가 닫히지 않았습니다.`;
+  }
+  if (parenDepth !== 0 || bracketDepth !== 0 || braceDepth !== 0) {
+    return `줄 ${lineNo}: 괄호 짝이 맞지 않습니다.`;
+  }
+  return null;
+}
+
 /**
  * Compiles a block of indented Python/DSL statements into an array of EntryBlockAST nodes.
  */
@@ -1173,7 +1246,8 @@ function parseIndentedBlock(
   startIdx: number,
   expectedIndent: number,
   ctx?: TranslationContext,
-  knownLocalVars?: Set<string>
+  knownLocalVars?: Set<string>,
+  diagnostics?: { errors: string[]; warnings: string[] }
 ): { blocks: EntryBlockAST[]; nextIdx: number } {
   const blocks: EntryBlockAST[] = [];
   let i = startIdx;
@@ -1199,10 +1273,19 @@ function parseIndentedBlock(
       break;
     }
 
+    // Reject malformed event definition inside nested block
+    if (text.startsWith('def ') || text.startsWith('@when_')) {
+      diagnostics?.errors.push(
+        `줄 ${lineObj.lineNo}: 이벤트 선언 '${text}'은 들여쓰기 없이 최상위 레벨에 작성해야 합니다.`
+      );
+      i++;
+      continue;
+    }
+
     // 1. `while True:` / `forever:`
     if (/^(while\s+True|forever)\s*:\s*$/.test(text)) {
       const childIndent = lines[i + 1]?.indent > lineObj.indent ? lines[i + 1].indent : lineObj.indent + 4;
-      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars);
+      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars, diagnostics);
       blocks.push(B('repeat_inf', [null], [bodyRes.blocks]));
       i = bodyRes.nextIdx;
       continue;
@@ -1220,7 +1303,7 @@ function parseIndentedBlock(
       }
       const condAst = parseDslExpression(condStr, ctx, knownLocalVars);
       const childIndent = lines[i + 1]?.indent > lineObj.indent ? lines[i + 1].indent : lineObj.indent + 4;
-      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars);
+      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars, diagnostics);
       blocks.push(B('repeat_while_true', [condAst, mode, null], [bodyRes.blocks]));
       i = bodyRes.nextIdx;
       continue;
@@ -1231,7 +1314,7 @@ function parseIndentedBlock(
     if (forMatch) {
       const countExpr = parseDslExpression(forMatch[1] ?? forMatch[2] ?? '10', ctx, knownLocalVars);
       const childIndent = lines[i + 1]?.indent > lineObj.indent ? lines[i + 1].indent : lineObj.indent + 4;
-      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars);
+      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars, diagnostics);
       blocks.push(B('repeat_basic', [countExpr, null], [bodyRes.blocks]));
       i = bodyRes.nextIdx;
       continue;
@@ -1240,11 +1323,15 @@ function parseIndentedBlock(
     // 4. `if <cond>:` (with optional `elif ...:` and `else:`)
     const ifMatch = text.match(/^if\s+(.+):\s*$/);
     if (ifMatch) {
-      const parseIfChain = (condText: string, currentLineIdx: number, baseIndent: number): { block: EntryBlockAST; nextIdx: number } => {
+      const parseIfChain = (
+        condText: string,
+        currentLineIdx: number,
+        baseIndent: number
+      ): { block: EntryBlockAST; nextIdx: number } => {
         const condAst = parseDslExpression(condText, ctx, knownLocalVars);
         const childIndent =
           lines[currentLineIdx + 1]?.indent > baseIndent ? lines[currentLineIdx + 1].indent : baseIndent + 4;
-        const thenRes = parseIndentedBlock(lines, currentLineIdx + 1, childIndent, ctx, knownLocalVars);
+        const thenRes = parseIndentedBlock(lines, currentLineIdx + 1, childIndent, ctx, knownLocalVars, diagnostics);
         const nextLine = lines[thenRes.nextIdx];
 
         if (nextLine && nextLine.indent === baseIndent) {
@@ -1261,7 +1348,7 @@ function parseIndentedBlock(
               lines[thenRes.nextIdx + 1]?.indent > baseIndent
                 ? lines[thenRes.nextIdx + 1].indent
                 : baseIndent + 4;
-            const elseRes = parseIndentedBlock(lines, thenRes.nextIdx + 1, elseIndent, ctx, knownLocalVars);
+            const elseRes = parseIndentedBlock(lines, thenRes.nextIdx + 1, elseIndent, ctx, knownLocalVars, diagnostics);
             return {
               block: B('if_else', [condAst, null], [thenRes.blocks, elseRes.blocks]),
               nextIdx: elseRes.nextIdx,
@@ -1282,9 +1369,14 @@ function parseIndentedBlock(
     }
 
     // 5. Simple single-line statement
+    const isIgnorableLine = text === 'pass' || text.startsWith('import ') || text.startsWith('from ');
     const stmtBlock = parseSimpleStatement(text, ctx, knownLocalVars);
     if (stmtBlock) {
       blocks.push(stmtBlock);
+    } else if (!isIgnorableLine) {
+      diagnostics?.errors.push(
+        `줄 ${lineObj.lineNo}: 해석할 수 없는 파이썬 DSL 구문 '${text}' 입니다.`
+      );
     }
     i++;
   }
@@ -1293,28 +1385,18 @@ function parseIndentedBlock(
 }
 
 /**
- * Compiles Python-like Entry DSL code into an algorithmically laid-out `EntryThread[]` AST!
- *
- * Example input:
- * ```python
- * def when_start():
- *     xy(0, 0)
- *     while True:
- *         move(10)
- *         bounce_on_edge()
- *
- * def when_key("space"):
- *     for i in range(10):
- *         move_y(12)
- *     for i in range(10):
- *         move_y(-12)
- * ```
+ * Compiles Python-like Entry DSL code into EntryThread[] while collecting syntax diagnostics.
  */
-export function compilePythonDslToEntryAST(
+export function compilePythonDslWithDiagnostics(
   code: string,
   ctx?: TranslationContext
-): EntryThread[] {
-  if (!code || typeof code !== 'string') return [];
+): DslCompilationResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+
+  if (!code || typeof code !== 'string') {
+    return { threads: [], errors, warnings };
+  }
 
   // Strip optional ```python ... ``` fences if included
   const cleanedCode = code
@@ -1350,30 +1432,56 @@ export function compilePythonDslToEntryAST(
     const trimmed = stripped.trim();
     if (!trimmed) continue;
 
+    const lineNo = idx + 1;
+    const delimErr = inspectLineDelimiters(trimmed, lineNo);
+    if (delimErr) {
+      errors.push(delimErr);
+    }
+
     const indentMatch = stripped.match(/^(\s*)/);
     const indent = indentMatch ? indentMatch[1].length : 0;
-    lines.push({ indent, text: trimmed, lineNo: idx + 1 });
+    lines.push({ indent, text: trimmed, lineNo });
   }
 
-  if (lines.length === 0) return [];
+  if (lines.length === 0) {
+    return { threads: [], errors, warnings };
+  }
 
   const threads: EntryThread[] = [];
   const knownLocalVars = new Set<string>();
+  const diagnostics = { errors, warnings };
   let i = 0;
 
   while (i < lines.length) {
     const line = lines[i];
+
+    // Check orphan else/elif at top level or returned unconsumed from parseIndentedBlock
+    if (/^(else\s*:|elif\s+.+:\s*)$/.test(line.text)) {
+      errors.push(`줄 ${line.lineNo}: 앞선 if문과 짝이 맞지 않는 '${line.text}' 구문입니다.`);
+      i++;
+      continue;
+    }
+
+    const isEventLikeHeader = line.text.startsWith('def ') || line.text.startsWith('@when_');
     const eventBlock = parseEventHeader(line.text, ctx);
+
+    if (isEventLikeHeader && !eventBlock) {
+      errors.push(`줄 ${line.lineNo}: 지원하지 않는 이벤트 함수 선언 '${line.text}' 입니다.`);
+      const childIndent = lines[i + 1]?.indent > line.indent ? lines[i + 1].indent : line.indent + 4;
+      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars, diagnostics);
+      i = Math.max(i + 1, bodyRes.nextIdx);
+      continue;
+    }
 
     if (eventBlock) {
       const childIndent = lines[i + 1]?.indent > line.indent ? lines[i + 1].indent : line.indent + 4;
-      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars);
+      const bodyRes = parseIndentedBlock(lines, i + 1, childIndent, ctx, knownLocalVars, diagnostics);
       threads.push([eventBlock, ...bodyRes.blocks]);
       i = bodyRes.nextIdx;
     } else {
       // Top-level statements without an explicit `def when_start():` wrapper
       // are automatically grouped into a `when_run_button_click` thread
-      const bodyRes = parseIndentedBlock(lines, i, line.indent, ctx, knownLocalVars);
+      const bodyRes = parseIndentedBlock(lines, i, line.indent, ctx, knownLocalVars, diagnostics);
       if (bodyRes.blocks.length > 0) {
         threads.push([B('when_run_button_click', [null]), ...bodyRes.blocks]);
         i = bodyRes.nextIdx;
@@ -1383,5 +1491,26 @@ export function compilePythonDslToEntryAST(
     }
   }
 
-  return layoutThreadsAlgorithmically(threads);
+  const meaningfulLines = lines.filter(
+    (l) => l.text !== 'pass' && !l.text.startsWith('import ') && !l.text.startsWith('from ')
+  );
+  if (meaningfulLines.length > 0 && threads.length === 0 && errors.length === 0) {
+    errors.push('파이썬 DSL 코드에서 유효한 실행 블록을 생성하지 못했습니다.');
+  }
+
+  return {
+    threads: layoutThreadsAlgorithmically(threads),
+    errors,
+    warnings,
+  };
+}
+
+/**
+ * Compiles Python-like Entry DSL code into an algorithmically laid-out `EntryThread[]` AST!
+ */
+export function compilePythonDslToEntryAST(
+  code: string,
+  ctx?: TranslationContext
+): EntryThread[] {
+  return compilePythonDslWithDiagnostics(code, ctx).threads;
 }

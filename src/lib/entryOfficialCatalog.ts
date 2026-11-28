@@ -1,5 +1,5 @@
 /**
- * Viventry Official Entry Sprite Catalog Manager
+ * Vibentry Official Entry Sprite Catalog Manager
  * 
  * Provides access to all 2,146+ official Entry sprites hosted on playentry.org
  * including full multi-frame costume pictures, high-res SVG/PNG assets, and official categories.
@@ -126,7 +126,7 @@ export async function loadOfficialSpriteCatalog(): Promise<EntryOfficialSprite[]
 
   loadPromise = (async () => {
     try {
-      const cacheName = 'viventry-official-sprites-v1';
+      const cacheName = 'vibentry-official-sprites-v1';
       const basePath = typeof window !== 'undefined'
         ? (window.location.pathname.endsWith('/')
             ? window.location.pathname

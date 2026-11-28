@@ -18,7 +18,7 @@ export type EntryThread = EntryBlockAST[];
 export interface EntryPicture {
   id: string;
   name: string;
-  fileurl: string;
+  fileurl?: string;
   thumbUrl?: string;
   imageType?: string;
   dimension?: {
@@ -31,7 +31,7 @@ export interface EntryPicture {
 export interface EntrySound {
   id: string;
   name: string;
-  fileurl: string;
+  fileurl?: string;
   duration?: number;
   ext?: string;
   filename?: string;
@@ -134,11 +134,17 @@ export interface AgentAction {
   variableType?: string;
   id?: string;
   objectType?: 'sprite' | 'textBox';
+  isBackground?: boolean;
   template?: string;
   officialSpriteName?: string;
   officialSpriteId?: string;
   x?: number;
   y?: number;
+  size?: number;
+  scale?: number;
+  direction?: number;
+  rotation?: number;
+  visible?: boolean;
   text?: string;
   code?: string;
   script?: EntryThread[];
@@ -154,6 +160,47 @@ export interface AgentAction {
 export type ObjectTemplateId = string;
 
 export type ThinkingLevel = 'auto' | 'off' | 'low' | 'medium' | 'high';
+
+export type LearningMode = 'learn' | 'scaffold' | 'debug';
+
+export interface LearningGuide {
+  concepts: string[];
+  algorithmSteps: string[];
+  whyThisWorks: string;
+  tryYourselfMission: string;
+}
+
+export type DryRunErrorCategory =
+  | 'json_parse'
+  | 'dsl_parse'
+  | 'ast_schema'
+  | 'undeclared_ref'
+  | 'safe_zone';
+
+export interface DryRunIssue {
+  severity: 'fatal' | 'warning';
+  category: DryRunErrorCategory;
+  message: string;
+  target?: string;
+  suggestion?: string;
+}
+
+export interface DryRunValidationResult {
+  isValid: boolean;
+  fatalErrors: DryRunIssue[];
+  warnings: DryRunIssue[];
+  repairFeedback: string;
+}
+
+export interface ProjectSnapshot {
+  id: string;
+  timestamp: number;
+  summary: string;
+  project: EntryProject;
+  selectedSceneId: string | null;
+  selectedObjectId: string | null;
+  messageId?: string;
+}
 
 export interface NewObjectSpec {
   id?: string;
@@ -175,11 +222,14 @@ export interface NewObjectSpec {
   scene?: string;
   x?: number;
   y?: number;
+  size?: number;
   scale?: number;
   direction?: number;
+  rotation?: number;
+  visible?: boolean;
   text?: string;
   script?: EntryThread[];
-  /** Python-like DSL code (compiled automatically to EntryThread[] by Viventry compiler) */
+  /** Python-like DSL code (compiled automatically to EntryThread[] by Vibentry compiler) */
   code?: string;
 }
 
@@ -195,6 +245,13 @@ export interface AIPatchAction {
   objectId?: string;
   sceneId?: string;
   scene?: string;
+  x?: number;
+  y?: number;
+  size?: number;
+  scale?: number;
+  direction?: number;
+  rotation?: number;
+  visible?: boolean;
   targetScript?: EntryThread[];
   /** Python-like DSL code for the target object (compiled automatically to targetScript) */
   code?: string;
@@ -203,6 +260,13 @@ export interface AIPatchAction {
     objectId: string;
     sceneId?: string;
     scene?: string;
+    x?: number;
+    y?: number;
+    size?: number;
+    scale?: number;
+    direction?: number;
+    rotation?: number;
+    visible?: boolean;
     targetScript: EntryThread[];
     /** Python-like DSL code for this object (compiled automatically to targetScript) */
     code?: string;
@@ -218,6 +282,7 @@ export interface AIPatchAction {
   lists?: Array<{ id?: string; name: string; items?: any[] }>;
   messages?: Array<{ id: string; name: string }>;
   actions?: AgentAction[];
+  learningGuide?: LearningGuide;
   summary: string;
 }
 
@@ -258,6 +323,13 @@ export interface ChatMessage {
   thinking?: string;
   thinkingSteps?: AgentThinkingStep[];
   actions?: AgentAction[];
+  learningGuide?: LearningGuide;
+  learningMode?: LearningMode;
+  snapshotId?: string;
+  reverted?: boolean;
+  requiresManualApply?: boolean;
+  repairAttempts?: number;
+  statusText?: string;
 }
 
 export interface ConsoleErrorItem {

@@ -117,6 +117,83 @@ async function runRoundTripTest() {
   const picEntry = parsedEntries.find((e) => e.name === 'temp/image/pic_01.svg');
   if (!picEntry) throw new Error('FAILED: Image asset was not found in unpacked archive!');
 
+  console.log('>>> [5/5] Testing POSIX ustar prefix, GNU LongLink (L), PAX (x), and Entry asset paths...');
+  const longUstarPath = `temp/${'segment_dir_level/'.repeat(6)}custom_sprite.png`; // >100 bytes, <=255 bytes
+  const veryLongGnuPath = `temp/${'very_long_directory_segment_alpha/'.repeat(9)}deep_asset.svg`; // >255 bytes
+  const extraArchive = createTar([
+    { name: 'temp/ab/cd/image/abcd1234abcd1234.png', data: encoder.encode('PNG_FULL') },
+    { name: 'temp/ab/cd/thumb/abcd1234abcd1234.png', data: encoder.encode('PNG_THUMB') },
+    { name: 'temp/ef/01/image/ef015678ef015678.svg', data: encoder.encode('<svg/>') },
+    { name: 'temp/12/34/sound/123490abcdef1234.mp3', data: encoder.encode('MP3DATA') },
+    { name: longUstarPath, data: encoder.encode('USTAR_PREFIX_OK') },
+    { name: veryLongGnuPath, data: encoder.encode('GNU_LONGLINK_OK') },
+  ]);
+  const parsedExtra = readTar(extraArchive);
+  for (const expectedName of [
+    'temp/ab/cd/image/abcd1234abcd1234.png',
+    'temp/ab/cd/thumb/abcd1234abcd1234.png',
+    'temp/ef/01/image/ef015678ef015678.svg',
+    'temp/12/34/sound/123490abcdef1234.mp3',
+    longUstarPath,
+    veryLongGnuPath,
+  ]) {
+    if (!parsedExtra.some((e) => e.name === expectedName)) {
+      throw new Error(`FAILED: Missing roundtrip entry ${expectedName}`);
+    }
+  }
+
+  // Test PAX extended header ('x') UTF-8 Korean path parsing in readTar
+  const paxRecordBody = (() => {
+    const paxTargetPath = 'temp/한글스프라이트경로/캐릭터.png';
+    const content = `path=${paxTargetPath}\n`;
+    const bodyBytes = encoder.encode(content);
+    let totalLen = bodyBytes.length + 2;
+    while (encoder.encode(`${totalLen} ${content}`).length !== totalLen) {
+      totalLen = encoder.encode(`${totalLen} ${content}`).length;
+    }
+    return encoder.encode(`${totalLen} ${content}`);
+  })();
+  const makeRawHeader = (name: string, size: number, typeFlag: string): Uint8Array => {
+    const hdr = new Uint8Array(512);
+    hdr.set(encoder.encode(name).subarray(0, 99), 0);
+    hdr.set(encoder.encode('0000644\0'), 100);
+    hdr.set(encoder.encode('0000000\0'), 108);
+    hdr.set(encoder.encode('0000000\0'), 116);
+    hdr.set(encoder.encode(size.toString(8).padStart(11, '0') + '\0'), 124);
+    hdr.set(encoder.encode('00000000000\0'), 136);
+    hdr[156] = typeFlag.charCodeAt(0);
+    hdr.set(encoder.encode('ustar\0'), 257);
+    hdr.set(encoder.encode('00'), 263);
+    for (let i = 148; i < 156; i++) hdr[i] = 32;
+    let sum = 0;
+    for (let i = 0; i < 512; i++) sum += hdr[i];
+    hdr.set(encoder.encode(sum.toString(8).padStart(6, '0') + '\0 '), 148);
+    return hdr;
+  };
+  const paxFileBytes = encoder.encode('PAX_OK');
+  const padBytes = (n: number) => new Uint8Array((512 - (n % 512)) % 512);
+  const paxParts = [
+    makeRawHeader('PaxHeaders/file', paxRecordBody.length, 'x'),
+    paxRecordBody,
+    padBytes(paxRecordBody.length),
+    makeRawHeader('fallback.png', paxFileBytes.length, '0'),
+    paxFileBytes,
+    padBytes(paxFileBytes.length),
+    new Uint8Array(1024),
+  ];
+  const paxTotal = paxParts.reduce((s, p) => s + p.length, 0);
+  const paxTar = new Uint8Array(paxTotal);
+  let paxOffset = 0;
+  for (const p of paxParts) {
+    paxTar.set(p, paxOffset);
+    paxOffset += p.length;
+  }
+  const paxParsed = readTar(paxTar);
+  if (!paxParsed.some((e) => e.name === 'temp/한글스프라이트경로/캐릭터.png')) {
+    throw new Error('FAILED: PAX UTF-8 path parsing failed');
+  }
+  console.log('✓ Verified POSIX ustar prefix, GNU LongLink (L), PAX UTF-8 (x), and Entry asset paths!');
+
   console.log('\n🎉 ALL ROUND-TRIP TESTS PASSED! .ent archiving is 100% compliant!');
 }
 

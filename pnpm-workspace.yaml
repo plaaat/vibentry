@@ -2,3 +2,5 @@ allowBuilds:
   core-js: true
   es5-ext: true
   esbuild: true
+  electron: true
+  electron-winstaller: false

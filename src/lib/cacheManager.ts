@@ -92,13 +92,46 @@ export function hashString(input: string): string {
 /* ------------------------------------------------------------------ */
 
 /**
+ * Combine a per-request timeout signal with an optional caller AbortSignal
+ */
+function createTimeoutSignal(timeoutMs: number, externalSignal?: AbortSignal): AbortSignal {
+  const timeoutSignal = AbortSignal.timeout(timeoutMs);
+  if (!externalSignal) return timeoutSignal;
+  if (typeof (AbortSignal as any).any === 'function') {
+    return (AbortSignal as any).any([timeoutSignal, externalSignal]);
+  }
+  const controller = new AbortController();
+  const abortWith = (sig: AbortSignal) => {
+    try {
+      controller.abort((sig as any).reason);
+    } catch {
+      controller.abort();
+    }
+  };
+  if (externalSignal.aborted) {
+    abortWith(externalSignal);
+    return controller.signal;
+  }
+  if (timeoutSignal.aborted) {
+    abortWith(timeoutSignal);
+    return controller.signal;
+  }
+  externalSignal.addEventListener('abort', () => abortWith(externalSignal), { once: true });
+  timeoutSignal.addEventListener('abort', () => abortWith(timeoutSignal), { once: true });
+  return controller.signal;
+}
+
+/**
  * List all active context caches for the API key
  */
-export async function listGeminiCachedContents(apiKey: string): Promise<GeminiCachedContent[]> {
+export async function listGeminiCachedContents(
+  apiKey: string,
+  signal?: AbortSignal
+): Promise<GeminiCachedContent[]> {
   if (!apiKey?.trim()) return [];
   try {
     const url = `https://generativelanguage.googleapis.com/v1beta/cachedContents?key=${apiKey.trim()}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { signal: createTimeoutSignal(15000, signal) });
     if (!res.ok) {
       return [];
     }
@@ -106,7 +139,10 @@ export async function listGeminiCachedContents(apiKey: string): Promise<GeminiCa
     const list: GeminiCachedContent[] = Array.isArray(data.cachedContents) ? data.cachedContents : [];
     memoryStats.activeCaches = list;
     return list;
-  } catch (err) {
+  } catch (err: any) {
+    if (signal?.aborted) {
+      throw err;
+    }
     console.warn('Failed to list Gemini cachedContents:', err);
     return [];
   }
@@ -124,6 +160,7 @@ export async function createGeminiCachedContent(
     systemInstruction: string;
     extraContents?: Array<{ role: string; parts: Array<{ text?: string; fileData?: { fileUri: string; mimeType: string } }> }>;
     ttlSeconds?: number;
+    signal?: AbortSignal;
   }
 ): Promise<GeminiCachedContent> {
   const cleanModel = params.model.replace(/^models\//, '');
@@ -165,6 +202,7 @@ export async function createGeminiCachedContent(
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
+    signal: createTimeoutSignal(15000, params.signal),
   });
 
   if (!res.ok) {
@@ -184,7 +222,8 @@ export async function createGeminiCachedContent(
 export async function updateGeminiCacheTtl(
   apiKey: string,
   cacheName: string,
-  newTtlSeconds: number
+  newTtlSeconds: number,
+  signal?: AbortSignal
 ): Promise<GeminiCachedContent> {
   const url = `https://generativelanguage.googleapis.com/v1beta/${cacheName}?updateMask=ttl&key=${apiKey.trim()}`;
   const res = await fetch(url, {
@@ -193,6 +232,7 @@ export async function updateGeminiCacheTtl(
     body: JSON.stringify({
       ttl: `${newTtlSeconds}s`,
     }),
+    signal: createTimeoutSignal(15000, signal),
   });
 
   if (!res.ok) {
@@ -209,9 +249,16 @@ export async function updateGeminiCacheTtl(
  * Delete a cache from Google's servers to stop storage charges immediately
  * Reference: DELETE https://generativelanguage.googleapis.com/v1beta/{name}
  */
-export async function deleteGeminiCachedContent(apiKey: string, cacheName: string): Promise<boolean> {
+export async function deleteGeminiCachedContent(
+  apiKey: string,
+  cacheName: string,
+  signal?: AbortSignal
+): Promise<boolean> {
   const url = `https://generativelanguage.googleapis.com/v1beta/${cacheName}?key=${apiKey.trim()}`;
-  const res = await fetch(url, { method: 'DELETE' });
+  const res = await fetch(url, {
+    method: 'DELETE',
+    signal: createTimeoutSignal(15000, signal),
+  });
   if (res.ok) {
     memoryStats.activeCaches = memoryStats.activeCaches.filter((c) => c.name !== cacheName);
     return true;
@@ -315,8 +362,12 @@ export async function getOrPrepareGeminiCache(params: {
   referenceFiles?: GeminiFileRef[];
   ttlMinutes?: number;
   autoExtend?: boolean;
+  signal?: AbortSignal;
 }): Promise<CacheResolution> {
-  const { apiKey, model, systemPrompt, referenceFiles, ttlMinutes = 60, autoExtend = true } = params;
+  const { apiKey, model, systemPrompt, referenceFiles, ttlMinutes = 60, autoExtend = true, signal } = params;
+  if (signal?.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
   const cleanModel = model.replace(/^models\//, '');
   const minThreshold = getMinTokenThreshold(cleanModel);
 
@@ -341,14 +392,13 @@ export async function getOrPrepareGeminiCache(params: {
 
   // 1. Check existing active caches for this model & display name
   try {
-    const existingList = await listGeminiCachedContents(apiKey);
+    const existingList = await listGeminiCachedContents(apiKey, signal);
     const now = Date.now();
     const match = existingList.find((c) => {
-      const isModelMatch = c.model.includes(cleanModel);
-      const isNameMatch =
-        c.displayName === displayName ||
-        c.displayName?.startsWith('vibentry_') ||
-        c.displayName?.startsWith('viventry_');
+      const isModelMatch =
+        typeof c.model === 'string' &&
+        (c.model === `models/${cleanModel}` || c.model.endsWith(`/${cleanModel}`));
+      const isNameMatch = c.displayName === displayName;
       const expireMs = c.expireTime ? new Date(c.expireTime).getTime() : 0;
       return isModelMatch && isNameMatch && expireMs > now + 60000;
     });
@@ -358,13 +408,14 @@ export async function getOrPrepareGeminiCache(params: {
       // If expiring in less than 15 minutes and autoExtend is enabled, extend TTL
       if (autoExtend && expireMs - now < 15 * 60 * 1000) {
         try {
-          const extended = await updateGeminiCacheTtl(apiKey, match.name, ttlMinutes * 60);
+          const extended = await updateGeminiCacheTtl(apiKey, match.name, ttlMinutes * 60, signal);
           return {
             mode: 'explicit',
             cachedContentName: extended.name,
             note: `기존 캐시('${match.name}')의 유효시간을 ${ttlMinutes}분으로 자동 연장했습니다.`,
           };
-        } catch {
+        } catch (extErr: any) {
+          if (signal?.aborted) throw extErr;
           // fall through to using existing
         }
       }
@@ -375,7 +426,8 @@ export async function getOrPrepareGeminiCache(params: {
         note: `활성화된 명시적 캐시('${match.name}')를 재사용합니다 (만료: ${new Date(match.expireTime).toLocaleTimeString()}).`,
       };
     }
-  } catch (err) {
+  } catch (err: any) {
+    if (signal?.aborted) throw err;
     console.warn('Error checking existing caches:', err);
   }
 
@@ -398,6 +450,7 @@ export async function getOrPrepareGeminiCache(params: {
       systemInstruction: systemPrompt,
       extraContents,
       ttlSeconds: ttlMinutes * 60,
+      signal,
     });
 
     return {
@@ -406,6 +459,7 @@ export async function getOrPrepareGeminiCache(params: {
       note: `새로운 명시적 캐시('${created.name}')가 생성되었습니다 (TTL: ${ttlMinutes}분).`,
     };
   } catch (err: any) {
+    if (signal?.aborted) throw err;
     console.warn('Explicit cache creation failed, falling back to implicit caching:', err);
     return {
       mode: 'implicit',
@@ -461,7 +515,7 @@ export function getContextCacheStats(): ContextCacheStats {
 /* Browser Cache Storage (Client-side fast response & model caching)  */
 /* ------------------------------------------------------------------ */
 
-const BROWSER_CACHE_NAME = 'viventry-ai-v1';
+const BROWSER_CACHE_NAME = 'vibentry-ai-v1';
 
 export interface CacheStatsSummary {
   storageEntryCount: number;
@@ -476,7 +530,7 @@ export async function getCacheStorageItem<T>(key: string): Promise<T | null> {
   try {
     if ('caches' in window) {
       const cache = await window.caches.open(BROWSER_CACHE_NAME);
-      const req = new Request(`https://viventry.cache/${key}`);
+      const req = new Request(`https://vibentry.cache/${key}`);
       const res = await cache.match(req);
       if (res) {
         const item = await res.json();
@@ -501,7 +555,7 @@ export async function setCacheStorageItem<T>(
   try {
     if ('caches' in window) {
       const cache = await window.caches.open(BROWSER_CACHE_NAME);
-      const req = new Request(`https://viventry.cache/${key}`);
+      const req = new Request(`https://vibentry.cache/${key}`);
       const res = new Response(
         JSON.stringify({
           data,
@@ -566,9 +620,9 @@ export async function getCacheStats(): Promise<CacheStatsSummary> {
 }
 
 /**
- * Delete all active caches created by Viventry (manual button or page unload)
+ * Delete all active caches created by Vibentry (manual button or page unload)
  */
-export async function deleteAllViventryCaches(apiKey: string): Promise<number> {
+export async function deleteAllVibentryCaches(apiKey: string): Promise<number> {
   const list = await listGeminiCachedContents(apiKey);
   let deletedCount = 0;
   for (const c of list) {
@@ -580,13 +634,17 @@ export async function deleteAllViventryCaches(apiKey: string): Promise<number> {
   return deletedCount;
 }
 
+export const deleteAllViventryCaches = deleteAllVibentryCaches;
+
 /**
  * Setup beforeunload listener if user wants caches cleaned up on exit
  */
 if (typeof window !== 'undefined') {
   window.addEventListener('beforeunload', () => {
     try {
-      const raw = localStorage.getItem('viventry_llm_settings');
+      const raw =
+        localStorage.getItem('vibentry_llm_settings') ||
+        localStorage.getItem('viventry_llm_settings');
       if (raw) {
         const settings = JSON.parse(raw);
         if (settings.deleteCacheOnExit && settings.apiKey && memoryStats.activeCaches.length > 0) {

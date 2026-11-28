@@ -1,6 +1,6 @@
 /**
- * Viventry Asset Popup Manager
- * Bridges EntryJS external modal events to Viventry's Asset Manager Modal
+ * Vibentry Asset Popup Manager
+ * Bridges EntryJS external modal events to Vibentry's Asset Manager Modal
  * and provides injection APIs for Sprites, Costumes, Sounds, Expansion blocks, AI blocks, and Tables.
  */
 
@@ -144,6 +144,7 @@ class PopupManager {
       if (entry.creationChangedEvent) {
         entry.creationChangedEvent.notify();
       }
+      useEntryStore.getState().markProjectDirty();
 
       this.closePopup();
       return { success: true, objectId: id };
@@ -181,6 +182,7 @@ class PopupManager {
       if (entry.creationChangedEvent) {
         entry.creationChangedEvent.notify();
       }
+      useEntryStore.getState().markProjectDirty();
 
       this.closePopup();
       return { success: true };
@@ -218,6 +220,7 @@ class PopupManager {
       if (entry.creationChangedEvent) {
         entry.creationChangedEvent.notify();
       }
+      useEntryStore.getState().markProjectDirty();
 
       this.closePopup();
       return { success: true };
@@ -242,6 +245,7 @@ class PopupManager {
       } else if (entry.expansion?.addExpansionBlocks) {
         entry.expansion.addExpansionBlocks(names);
       }
+      useEntryStore.getState().markProjectDirty();
 
       return { success: true };
     } catch (err: any) {
@@ -264,6 +268,7 @@ class PopupManager {
       } else if (entry.expansion?.banExpansionBlocks) {
         entry.expansion.banExpansionBlocks(names);
       }
+      useEntryStore.getState().markProjectDirty();
       return { success: true };
     } catch (err: any) {
       return { success: false, error: err.message };
@@ -298,6 +303,7 @@ class PopupManager {
       } else if (entry.aiUtilize?.addAIUtilizeBlocks) {
         entry.aiUtilize.addAIUtilizeBlocks(names);
       }
+      useEntryStore.getState().markProjectDirty();
 
       return { success: true };
     } catch (err: any) {
@@ -320,6 +326,7 @@ class PopupManager {
       } else if (entry.aiUtilize?.banAIUtilizeBlocks) {
         entry.aiUtilize.banAIUtilizeBlocks(names);
       }
+      useEntryStore.getState().markProjectDirty();
       return { success: true };
     } catch (err: any) {
       return { success: false, error: err.message };
@@ -414,6 +421,7 @@ class PopupManager {
       if (entry.creationChangedEvent) {
         entry.creationChangedEvent.notify();
       }
+      useEntryStore.getState().markProjectDirty();
 
       this.closePopup();
       return { success: true, objectId: id };
@@ -452,6 +460,7 @@ class PopupManager {
       } else if (entry.do) {
         entry.do('dataTableAddSource', tableData);
       }
+      useEntryStore.getState().markProjectDirty();
 
       this.closePopup();
       return { success: true };

@@ -1,0 +1,7 @@
+/* Order CSS Cascade Layers so:
+   1. Tailwind Preflight (@layer base) does NOT clobber EntryJS internals (@layer entryjs)
+   2. Tailwind utilities (@layer utilities) cleanly win over EntryJS global resets (like button { background: transparent }) */
+@layer theme, base, entryjs, components, utilities;
+@import "./entryjs/dist/entry.css" layer(entryjs);
+@import "./entryjs/dist/entry-tool.css" layer(entryjs);
+@import "./entryjs/vendor/entry-lms.css" layer(entryjs);

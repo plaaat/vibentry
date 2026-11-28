@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import type {
+  AgentAction,
+  AgentThinkingStep,
   AICacheInfo,
   AIPatchAction,
   AssetModalType,
@@ -8,7 +10,10 @@ import type {
   EntryObject,
   EntryProject,
   EntryScene,
+  LearningGuide,
+  LearningMode,
   LLMSettings,
+  ProjectSnapshot,
 } from '../types/entry';
 
 interface EntryStoreState {
@@ -25,12 +30,15 @@ interface EntryStoreState {
   lastSyncTime: number;
   isObjectLibraryOpen: boolean;
   activeModalType: AssetModalType;
+  hasUnsavedChanges: boolean;
 
   // AI Chat & Vibe-Coding state
   messages: ChatMessage[];
   isGenerating: boolean;
   llmSettings: LLMSettings;
   sidebarOpen: boolean;
+  learningMode: LearningMode;
+  projectSnapshots: ProjectSnapshot[];
 
   // Actions
   setEntryReady: (ready: boolean) => void;
@@ -47,6 +55,13 @@ interface EntryStoreState {
   addConsoleError: (error: { message: string; source?: string; blockId?: string; objectId?: string }) => void;
   clearConsoleErrors: () => void;
   setSidebarOpen: (open: boolean) => void;
+  markProjectDirty: () => void;
+  markProjectClean: () => void;
+  setLearningMode: (mode: LearningMode) => void;
+  pushProjectSnapshot: (snapshot: Omit<ProjectSnapshot, 'id' | 'timestamp'>) => string;
+  getProjectSnapshot: (id: string) => ProjectSnapshot | undefined;
+  removeProjectSnapshot: (id: string) => void;
+  clearProjectSnapshots: () => void;
 
   // Chat Actions
   addMessage: (msg: {
@@ -55,6 +70,16 @@ interface EntryStoreState {
     patch?: AIPatchAction;
     isStreaming?: boolean;
     cacheInfo?: AICacheInfo;
+    thinking?: string;
+    thinkingSteps?: AgentThinkingStep[];
+    actions?: AgentAction[];
+    learningGuide?: LearningGuide;
+    learningMode?: LearningMode;
+    snapshotId?: string;
+    reverted?: boolean;
+    requiresManualApply?: boolean;
+    repairAttempts?: number;
+    statusText?: string;
   }) => string;
   updateMessage: (id: string, updates: Partial<ChatMessage>) => void;
   clearMessages: () => void;
@@ -78,7 +103,9 @@ const DEFAULT_LLM_SETTINGS: LLMSettings = {
 const getInitialLLMSettings = (): LLMSettings => {
   if (typeof window !== 'undefined') {
     try {
-      const saved = localStorage.getItem('viventry_llm_settings');
+      const saved =
+        localStorage.getItem('vibentry_llm_settings') ||
+        localStorage.getItem('viventry_llm_settings');
       if (saved) {
         return { ...DEFAULT_LLM_SETTINGS, ...JSON.parse(saved) };
       }
@@ -89,7 +116,36 @@ const getInitialLLMSettings = (): LLMSettings => {
   return DEFAULT_LLM_SETTINGS;
 };
 
-export const useEntryStore = create<EntryStoreState>((set) => ({
+const getInitialLearningMode = (): LearningMode => {
+  if (typeof window !== 'undefined') {
+    try {
+      const saved = localStorage.getItem('vibentry_learning_mode');
+      if (saved === 'learn' || saved === 'scaffold' || saved === 'debug') {
+        return saved;
+      }
+    } catch {
+      // ignore error
+    }
+  }
+  return 'learn';
+};
+
+const MAX_PROJECT_SNAPSHOTS = 10;
+
+function syncDesktopDirtyFlag(dirty: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    (
+      window as unknown as {
+        vibentryDesktop?: { setDirtyState?: (dirty: boolean) => void };
+      }
+    ).vibentryDesktop?.setDirtyState?.(dirty);
+  } catch {
+    // ignore IPC errors in headless/web contexts
+  }
+}
+
+export const useEntryStore = create<EntryStoreState>((set, get) => ({
   isEntryReady: false,
   isRunning: false,
   currentProject: null,
@@ -102,19 +158,22 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
   lastSyncTime: 0,
   isObjectLibraryOpen: false,
   activeModalType: null,
+  hasUnsavedChanges: false,
 
   messages: [
     {
       id: 'welcome-msg',
       role: 'assistant',
       content:
-        '안녕하세요! 엔트리 AI 바이브코딩 IDE에 오신 것을 환영합니다 🚀\n자연어로 원하는 기능이나 블록 동작을 말씀해주시면 실시간으로 블록 코드를 생성/수정해 드립니다.\n예: "점프 기능 추가해줘", "장애물이 오른쪽에서 왼쪽으로 스폰되게 해줘", "스페이스바로 총알 발사"',
+        '안녕! 나는 너의 **Vibentry 코딩 도우미**야.\n만들고 싶은 작품이나 궁금한 알고리즘을 말로 들려주면, 블록을 함께 만들고 **왜 그렇게 움직이는지** 차근차근 설명해 줄게!\n아래 시작 카드를 눌러 바로 체험해 보자.',
       timestamp: Date.now(),
     },
   ],
   isGenerating: false,
   llmSettings: getInitialLLMSettings(),
   sidebarOpen: true,
+  learningMode: getInitialLearningMode(),
+  projectSnapshots: [],
 
   setEntryReady: (ready) => set({ isEntryReady: ready }),
   setIsRunning: (running) => set({ isRunning: running }),
@@ -160,6 +219,62 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
 
   clearConsoleErrors: () => set({ consoleErrors: [] }),
   setSidebarOpen: (open) => set({ sidebarOpen: open }),
+  markProjectDirty: () => {
+    if (!get().hasUnsavedChanges) {
+      set({ hasUnsavedChanges: true });
+    }
+    syncDesktopDirtyFlag(true);
+  },
+  markProjectClean: () => {
+    if (get().hasUnsavedChanges) {
+      set({ hasUnsavedChanges: false });
+    }
+    syncDesktopDirtyFlag(false);
+  },
+  setLearningMode: (mode) => {
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('vibentry_learning_mode', mode);
+      } catch {
+        // ignore
+      }
+    }
+    set({ learningMode: mode });
+  },
+
+  pushProjectSnapshot: (snapshot) => {
+    const id = `snap-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
+    let clonedProject: EntryProject;
+    try {
+      clonedProject = JSON.parse(JSON.stringify(snapshot.project)) as EntryProject;
+    } catch {
+      clonedProject = { ...snapshot.project };
+    }
+    const nextSnapshot: ProjectSnapshot = {
+      id,
+      timestamp: Date.now(),
+      summary: snapshot.summary,
+      project: clonedProject,
+      selectedSceneId: snapshot.selectedSceneId,
+      selectedObjectId: snapshot.selectedObjectId,
+      ...(snapshot.messageId ? { messageId: snapshot.messageId } : {}),
+    };
+    set((state) => ({
+      projectSnapshots: [...state.projectSnapshots, nextSnapshot].slice(-MAX_PROJECT_SNAPSHOTS),
+    }));
+    return id;
+  },
+
+  getProjectSnapshot: (id) => {
+    return get().projectSnapshots.find((s) => s.id === id);
+  },
+
+  removeProjectSnapshot: (id) =>
+    set((state) => ({
+      projectSnapshots: state.projectSnapshots.filter((s) => s.id !== id),
+    })),
+
+  clearProjectSnapshots: () => set({ projectSnapshots: [] }),
 
   addMessage: (msg) => {
     const id = `msg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`;
@@ -187,7 +302,7 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
         {
           id: `welcome-${Date.now()}`,
           role: 'assistant',
-          content: '대화 기록이 초기화되었습니다. 새로운 질문이나 요청을 입력해 주세요!',
+          content: '대화를 새로 시작했어! 아래 시작 카드를 고르거나 만들고 싶은 작품을 자유롭게 말해 보자.',
           timestamp: Date.now(),
         },
       ],
@@ -199,7 +314,7 @@ export const useEntryStore = create<EntryStoreState>((set) => ({
       const nextSettings = { ...state.llmSettings, ...settings };
       if (typeof window !== 'undefined') {
         try {
-          localStorage.setItem('viventry_llm_settings', JSON.stringify(nextSettings));
+          localStorage.setItem('vibentry_llm_settings', JSON.stringify(nextSettings));
         } catch {
           // ignore
         }

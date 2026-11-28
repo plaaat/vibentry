@@ -1,15 +1,22 @@
 {
   "name": "vibentry",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "2022 개정 교육과정 초등 5~6학년 실과 SW·AI 교육용 엔트리 AI 바이브코딩 IDE",
+  "author": "Vibentry",
   "type": "module",
+  "main": "dist-electron/main.js",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint src test_roundtrip.ts test_e2e.ts",
     "preview": "vite preview",
     "test:roundtrip": "tsx test_roundtrip.ts",
-    "test:e2e": "tsx test_e2e.ts"
+    "test:e2e": "tsx test_e2e.ts",
+    "electron:compile": "node scripts/build-electron.mjs",
+    "electron:build": "pnpm run build && pnpm run electron:compile",
+    "electron:dev": "node scripts/electron-dev.mjs",
+    "dist:win": "pnpm run electron:build && electron-builder --win portable --x64"
   },
   "dependencies": {
     "@entrylabs/entry": "^4.0.23",
@@ -30,16 +37,13 @@
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
     "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "oxlint": "^1.81.0",
     "playwright": "^1.63.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "core-js"
-    ]
   }
 }

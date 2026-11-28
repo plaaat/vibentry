@@ -485,7 +485,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🎵 효과음 **'${selectedSound.name}'** 이(가) 오브젝트에 추가되었습니다!`,
+            content: `효과음 **'${selectedSound.name}'** 이(가) 오브젝트에 추가되었습니다.`,
           });
         } else {
           alert(res.error || '소리 추가 실패');
@@ -512,7 +512,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🎨 새 모양 **'${picToAdd.name}'** 이(가) 현재 오브젝트에 추가되었습니다!`,
+            content: `새 모양 **'${picToAdd.name}'** 이(가) 현재 오브젝트에 추가되었습니다.`,
           });
         } else {
           alert(res.error || '모양 추가 실패');
@@ -534,7 +534,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🌟 내장 에셋 **'${name}'** 이(가) 무대에 추가되었습니다!`,
+            content: `내장 에셋 **'${name}'** 이(가) 무대에 추가되었습니다.`,
           });
           handleClose();
         } else {
@@ -562,7 +562,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🌟 엔트리 공식 에셋 **'${name}'** (모양 ${pictures.length}개)이(가) 무대에 추가되었습니다!`,
+            content: `엔트리 공식 에셋 **'${name}'** (모양 ${pictures.length}개)이(가) 무대에 추가되었습니다.`,
           });
           handleClose();
         } else {
@@ -591,7 +591,7 @@ export const AssetManagerModal: React.FC = () => {
       if (res.success) {
         useEntryStore.getState().addMessage({
           role: 'system',
-          content: `📝 글상자 **'${finalName}'** 오브젝트가 무대에 추가되었습니다!`,
+          content: `글상자 **'${finalName}'** 오브젝트가 무대에 추가되었습니다.`,
         });
       } else {
         alert(res.error || '글상자 추가 실패');
@@ -620,7 +620,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🎨 직접 그린 모양 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다!`,
+            content: `직접 그린 모양 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다.`,
           });
         }
       } else {
@@ -633,7 +633,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🖌️ 직접 그린 오브젝트 **'${finalName}'** 이(가) 무대에 추가되었습니다!`,
+            content: `직접 그린 오브젝트 **'${finalName}'** 이(가) 무대에 추가되었습니다.`,
           });
           handleClose();
         }
@@ -662,7 +662,7 @@ export const AssetManagerModal: React.FC = () => {
         if (res.success) {
           useEntryStore.getState().addMessage({
             role: 'system',
-            content: `🎵 업로드한 오디오 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다!`,
+            content: `업로드한 오디오 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다.`,
           });
         }
       } else {
@@ -681,7 +681,7 @@ export const AssetManagerModal: React.FC = () => {
           if (res.success) {
             useEntryStore.getState().addMessage({
               role: 'system',
-              content: `📁 업로드한 모양 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다!`,
+              content: `업로드한 모양 **'${finalName}'** 이(가) 오브젝트에 추가되었습니다.`,
             });
           }
         } else {
@@ -694,7 +694,7 @@ export const AssetManagerModal: React.FC = () => {
           if (res.success) {
             useEntryStore.getState().addMessage({
               role: 'system',
-              content: `📁 업로드한 이미지 오브젝트 **'${finalName}'** 이(가) 무대에 추가되었습니다!`,
+              content: `업로드한 이미지 오브젝트 **'${finalName}'** 이(가) 무대에 추가되었습니다.`,
             });
             handleClose();
           }
@@ -709,7 +709,7 @@ export const AssetManagerModal: React.FC = () => {
       if (res.success) {
         useEntryStore.getState().addMessage({
           role: 'system',
-          content: `📊 데이터 테이블 **'${selectedTablePreset.name}'** 이(가) 프로젝트에 추가되었습니다!`,
+          content: `데이터 테이블 **'${selectedTablePreset.name}'** 이(가) 프로젝트에 추가되었습니다.`,
         });
       }
       return;
@@ -728,51 +728,46 @@ export const AssetManagerModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-[2px] animate-in fade-in duration-150"
       onClick={handleClose}
     >
       <div
-        className="relative flex flex-col w-full max-w-6xl h-[88vh] bg-slate-900/95 border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-slate-100"
+        className="relative flex flex-col w-full max-w-6xl h-[88vh] bg-white border border-zinc-200 rounded-2xl shadow-2xl overflow-hidden text-zinc-900"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-slate-900/60 backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-gradient-to-tr from-blue-600/30 to-sky-400/30 border border-blue-500/20 text-sky-400">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold tracking-tight text-white flex items-center gap-2">
-                오브젝트 보관함
-                <span className="text-xs font-normal px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400">
-                  에셋 매니저
-                </span>
-              </h2>
-              <p className="text-xs text-slate-400">
-                2,146+ 엔트리 공식 에셋, 글상자, 직접 그리기, 파일 업로드, 확장 및 AI 블록
-              </p>
-            </div>
+        <div className="flex items-center justify-between px-6 py-3.5 border-b border-zinc-200 bg-white gap-4">
+          <div className="min-w-0">
+            <h2 className="text-base font-semibold tracking-tight text-zinc-900 flex items-center gap-2">
+              <span>오브젝트 보관함</span>
+              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-600">
+                에셋 매니저
+              </span>
+            </h2>
+            <p className="text-xs text-zinc-500 mt-0.5 truncate">
+              엔트리 공식 에셋, 글상자, 직접 그리기, 파일 업로드, 확장 및 AI 블록
+            </p>
           </div>
 
           {/* Tab Navigation Pill Bar */}
-          <div className="flex items-center p-1 bg-slate-800/80 border border-white/5 rounded-xl">
+          <div className="flex items-center p-1 bg-zinc-100 border border-zinc-200/80 rounded-xl shrink-0">
             <button
               onClick={() => setActiveTab('library')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'library'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <FolderOpen className="w-3.5 h-3.5" />
-              <span>라이브러리 (공식 에셋)</span>
+              <span>라이브러리</span>
             </button>
             <button
               onClick={() => setActiveTab('textbox')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'textbox'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <Type className="w-3.5 h-3.5" />
@@ -780,10 +775,10 @@ export const AssetManagerModal: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('drawing')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'drawing'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <Paintbrush className="w-3.5 h-3.5" />
@@ -791,10 +786,10 @@ export const AssetManagerModal: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('upload')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'upload'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <Upload className="w-3.5 h-3.5" />
@@ -802,10 +797,10 @@ export const AssetManagerModal: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('expansion')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'expansion'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <Blocks className="w-3.5 h-3.5" />
@@ -813,10 +808,10 @@ export const AssetManagerModal: React.FC = () => {
             </button>
             <button
               onClick={() => setActiveTab('table')}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                 activeTab === 'table'
-                  ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-900 shadow-2xs'
+                  : 'text-zinc-500 hover:text-zinc-900'
               }`}
             >
               <TableIcon className="w-3.5 h-3.5" />
@@ -826,7 +821,7 @@ export const AssetManagerModal: React.FC = () => {
 
           <button
             onClick={handleClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -836,46 +831,46 @@ export const AssetManagerModal: React.FC = () => {
         {activeTab === 'library' && (
           <div className="flex-1 flex flex-col min-h-0">
             {/* Top Filter and Search Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-white/5 bg-slate-900/40">
-              {/* Sub-type filters: all / sprites / pictures / sounds */}
-              <div className="flex items-center gap-1.5 p-1 bg-slate-800/60 rounded-xl border border-white/5">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 border-b border-zinc-200 bg-zinc-50/70">
+              {/* Sub-type filters */}
+              <div className="flex items-center gap-1 p-1 bg-zinc-200/60 rounded-lg">
                 <button
                   onClick={() => setLibrarySubFilter('all')}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
-                    librarySubFilter === 'all' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                    librarySubFilter === 'all' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   전체
                 </button>
                 <button
                   onClick={() => setLibrarySubFilter('sprites')}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
-                    librarySubFilter === 'sprites' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                    librarySubFilter === 'sprites' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   스프라이트
                 </button>
                 <button
                   onClick={() => setLibrarySubFilter('pictures')}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
-                    librarySubFilter === 'pictures' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                    librarySubFilter === 'pictures' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   모양
                 </button>
                 <button
                   onClick={() => setLibrarySubFilter('sounds')}
-                  className={`px-2.5 py-1 text-xs rounded-lg font-medium transition-colors ${
-                    librarySubFilter === 'sounds' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                  className={`px-2.5 py-1 text-xs rounded-md font-medium transition-colors cursor-pointer ${
+                    librarySubFilter === 'sounds' ? 'bg-white text-zinc-900 shadow-2xs' : 'text-zinc-600 hover:text-zinc-900'
                   }`}
                 >
                   소리 ({BUILT_IN_SOUNDS.length})
                 </button>
               </div>
 
-              {/* Search input with required placeholder */}
+              {/* Search input */}
               <div className="relative flex-1 max-w-md">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-400" />
                 <input
                   type="text"
                   placeholder="엔트리 공식 에셋 검색 (예: 비행기, 강아지, 엔트리봇)..."
@@ -884,14 +879,14 @@ export const AssetManagerModal: React.FC = () => {
                     setSearchQuery(e.target.value);
                     setPage(1);
                   }}
-                  className="w-full pl-9 pr-4 py-1.5 bg-slate-800/80 border border-white/10 rounded-xl text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50"
+                  className="w-full pl-9 pr-4 py-1.5 bg-white border border-zinc-200 rounded-lg text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-400"
                 />
               </div>
 
               {/* Search result count */}
-              <div className="text-xs text-slate-400">
+              <div className="text-xs text-zinc-500">
                 <span>검색 결과: </span>
-                <span className="font-semibold text-sky-400">
+                <span className="font-semibold text-zinc-900">
                   {filteredBuiltInSprites.length + filteredOfficialSprites.length + (librarySubFilter === 'sounds' ? filteredSounds.length : 0)}개
                 </span>
               </div>
@@ -899,7 +894,7 @@ export const AssetManagerModal: React.FC = () => {
 
             {/* Category horizontal scrolling bar */}
             {librarySubFilter !== 'sounds' && (
-              <div className="flex items-center gap-1.5 px-6 py-2.5 border-b border-white/5 overflow-x-auto no-scrollbar bg-slate-900/20">
+              <div className="flex items-center gap-1.5 px-6 py-2.5 border-b border-zinc-200 overflow-x-auto scrollbar-none bg-white">
                 {OFFICIAL_CATEGORIES.map((cat) => (
                   <button
                     key={cat.id}
@@ -907,13 +902,12 @@ export const AssetManagerModal: React.FC = () => {
                       setSelectedCategory(cat.id);
                       setPage(1);
                     }}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`flex items-center gap-1 px-3 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       selectedCategory === cat.id
-                        ? 'bg-blue-600/20 border border-blue-500/40 text-blue-400'
-                        : 'bg-slate-800/40 border border-transparent text-slate-400 hover:bg-slate-800 hover:text-slate-200'
+                        ? 'bg-zinc-900 text-white'
+                        : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900'
                     }`}
                   >
-                    <span>{cat.emoji}</span>
                     <span>{cat.label.split(' ')[0]}</span>
                   </button>
                 ))}
@@ -921,7 +915,7 @@ export const AssetManagerModal: React.FC = () => {
             )}
 
             {/* Main Asset Grid */}
-            <div className="flex-1 overflow-y-auto p-6">
+            <div className="flex-1 overflow-y-auto p-6 bg-zinc-50/40">
               {/* Sound list view */}
               {librarySubFilter === 'sounds' ? (
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -934,8 +928,8 @@ export const AssetManagerModal: React.FC = () => {
                         onClick={() => handleSelectSound(sound)}
                         className={`group relative flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
                           isSelected
-                            ? 'bg-blue-600/20 border-blue-500 shadow-lg shadow-blue-500/10'
-                            : 'bg-slate-800/40 border-white/5 hover:bg-slate-800/80 hover:border-white/10'
+                            ? 'bg-blue-50/70 border-blue-500 ring-1 ring-blue-500/20'
+                            : 'bg-white border-zinc-200 hover:border-zinc-300'
                         }`}
                       >
                         <div className="flex items-center gap-3">
@@ -945,18 +939,18 @@ export const AssetManagerModal: React.FC = () => {
                               e.stopPropagation();
                               togglePlaySound(sound);
                             }}
-                            className={`p-2.5 rounded-lg transition-transform active:scale-95 ${
-                              isPlaying ? 'bg-sky-500 text-white' : 'bg-slate-700 text-slate-200 group-hover:bg-blue-600 group-hover:text-white'
+                            className={`p-2.5 rounded-lg transition-colors cursor-pointer ${
+                              isPlaying ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                             }`}
                           >
                             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                           </button>
                           <div>
-                            <span className="text-sm font-medium text-slate-200 block">{sound.name}</span>
-                            <span className="text-xs text-slate-500">{sound.duration}s · WAV</span>
+                            <span className="text-sm font-medium text-zinc-900 block">{sound.name}</span>
+                            <span className="text-xs text-zinc-400">{sound.duration}s · WAV</span>
                           </div>
                         </div>
-                        {isSelected && <Check className="w-4 h-4 text-sky-400" />}
+                        {isSelected && <Check className="w-4 h-4 text-blue-600" />}
                       </div>
                     );
                   })}
@@ -968,11 +962,8 @@ export const AssetManagerModal: React.FC = () => {
                   {filteredBuiltInSprites.length > 0 && (
                     <div>
                       <div className="flex items-center gap-2 mb-3">
-                        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                          추천 내장 에셋 (오프라인 SVG)
-                        </span>
-                        <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                          즉시 로딩
+                        <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
+                          추천 내장 에셋 (즉시 로딩)
                         </span>
                       </div>
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
@@ -985,23 +976,23 @@ export const AssetManagerModal: React.FC = () => {
                               onClick={() => handleSelectBuiltInSprite(sprite)}
                               className={`group relative flex flex-col items-center p-3 rounded-xl border transition-all cursor-pointer ${
                                 isSelected
-                                  ? 'bg-blue-600/20 border-blue-500 ring-2 ring-blue-500/30'
-                                  : 'bg-slate-800/40 border-white/5 hover:bg-slate-800/80 hover:border-white/10'
+                                  ? 'bg-blue-50/70 border-blue-500 ring-2 ring-blue-500/20'
+                                  : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-2xs'
                               }`}
                             >
                               <div className="relative w-16 h-16 flex items-center justify-center mb-2">
                                 <img
                                   src={thumb}
                                   alt={sprite.name}
-                                  className="max-w-full max-h-full object-contain filter drop-shadow group-hover:scale-105 transition-transform"
+                                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform"
                                 />
                                 {sprite.pictures.length > 1 && (
-                                  <span className="absolute bottom-0 right-0 px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-900/80 text-sky-400 border border-white/10">
+                                  <span className="absolute bottom-0 right-0 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-zinc-900 text-white">
                                     {sprite.pictures.length}
                                   </span>
                                 )}
                               </div>
-                              <span className="text-xs font-medium text-slate-300 text-center truncate w-full">
+                              <span className="text-xs font-medium text-zinc-800 text-center truncate w-full">
                                 {sprite.name}
                               </span>
                             </div>
@@ -1015,32 +1006,31 @@ export const AssetManagerModal: React.FC = () => {
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                        <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
                           공식 엔트리 에셋
                         </span>
-                        <span className="text-xs text-slate-500">
+                        <span className="text-xs text-zinc-400">
                           ({filteredOfficialSprites.length}개 중 {(page - 1) * pageSize + 1}-
                           {Math.min(page * pageSize, filteredOfficialSprites.length)})
                         </span>
                       </div>
 
-                      {/* Pagination Controls */}
                       {totalPages > 1 && (
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => setPage((p) => Math.max(1, p - 1))}
                             disabled={page <= 1}
-                            className="p-1 rounded bg-slate-800 border border-white/5 text-slate-400 disabled:opacity-30 hover:text-white"
+                            className="p-1 rounded bg-white border border-zinc-200 text-zinc-600 disabled:opacity-30 hover:bg-zinc-100 cursor-pointer"
                           >
                             <ChevronLeft className="w-4 h-4" />
                           </button>
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-zinc-500">
                             {page} / {totalPages}
                           </span>
                           <button
                             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                             disabled={page >= totalPages}
-                            className="p-1 rounded bg-slate-800 border border-white/5 text-slate-400 disabled:opacity-30 hover:text-white"
+                            className="p-1 rounded bg-white border border-zinc-200 text-zinc-600 disabled:opacity-30 hover:bg-zinc-100 cursor-pointer"
                           >
                             <ChevronRight className="w-4 h-4" />
                           </button>
@@ -1049,8 +1039,8 @@ export const AssetManagerModal: React.FC = () => {
                     </div>
 
                     {isLoadingOfficial ? (
-                      <div className="flex flex-col items-center justify-center py-16 text-slate-500">
-                        <Sparkles className="w-8 h-8 animate-spin text-blue-500 mb-3" />
+                      <div className="flex flex-col items-center justify-center py-16 text-zinc-500">
+                        <Sparkles className="w-6 h-6 animate-spin text-zinc-400 mb-3" />
                         <span className="text-sm">엔트리 공식 에셋 카탈로그를 불러오는 중...</span>
                       </div>
                     ) : (
@@ -1065,8 +1055,8 @@ export const AssetManagerModal: React.FC = () => {
                               onClick={() => handleSelectOfficialSprite(sprite)}
                               className={`group relative flex flex-col items-center p-3 rounded-xl border transition-all cursor-pointer ${
                                 isSelected
-                                  ? 'bg-blue-600/20 border-blue-500 ring-2 ring-blue-500/30'
-                                  : 'bg-slate-800/40 border-white/5 hover:bg-slate-800/80 hover:border-white/10'
+                                  ? 'bg-blue-50/70 border-blue-500 ring-2 ring-blue-500/20'
+                                  : 'bg-white border-zinc-200 hover:border-zinc-300 hover:shadow-2xs'
                               }`}
                             >
                               <div className="relative w-16 h-16 flex items-center justify-center mb-2">
@@ -1074,15 +1064,15 @@ export const AssetManagerModal: React.FC = () => {
                                   src={thumbUrl}
                                   alt={sprite.name}
                                   loading="lazy"
-                                  className="max-w-full max-h-full object-contain filter drop-shadow group-hover:scale-105 transition-transform"
+                                  className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform"
                                 />
                                 {sprite.pictures.length > 1 && (
-                                  <span className="absolute bottom-0 right-0 px-1.5 py-0.2 rounded text-[10px] font-bold bg-slate-900/80 text-sky-400 border border-white/10">
+                                  <span className="absolute bottom-0 right-0 px-1.5 py-0.2 rounded text-[10px] font-semibold bg-zinc-900 text-white">
                                     {sprite.pictures.length}
                                   </span>
                                 )}
                               </div>
-                              <span className="text-xs font-medium text-slate-300 text-center truncate w-full">
+                              <span className="text-xs font-medium text-zinc-800 text-center truncate w-full">
                                 {sprite.name}
                               </span>
                             </div>
@@ -1098,8 +1088,8 @@ export const AssetManagerModal: React.FC = () => {
             {/* Costume selector row when multiple costumes exist */}
             {((selectedOfficialSprite && selectedOfficialSprite.pictures.length > 1) ||
               (selectedBuiltInSprite && selectedBuiltInSprite.pictures.length > 1)) && (
-              <div className="px-6 py-2 border-t border-white/5 bg-slate-900/60 flex items-center gap-3 overflow-x-auto">
-                <span className="text-xs text-slate-400 whitespace-nowrap">모양 선택:</span>
+              <div className="px-6 py-2.5 border-t border-zinc-200 bg-white flex items-center gap-2 overflow-x-auto">
+                <span className="text-xs text-zinc-500 whitespace-nowrap">모양 선택:</span>
                 {(selectedOfficialSprite
                   ? convertOfficialSpriteToPictures(selectedOfficialSprite, 'temp')
                   : selectedBuiltInSprite?.pictures || []
@@ -1107,10 +1097,10 @@ export const AssetManagerModal: React.FC = () => {
                   <button
                     key={pic.id || idx}
                     onClick={() => setSelectedCostumeIndex(idx)}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors ${
+                    className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                       selectedCostumeIndex === idx
-                        ? 'bg-blue-600/30 border-blue-500 text-blue-400'
-                        : 'bg-slate-800 border-white/5 text-slate-400 hover:text-white'
+                        ? 'bg-zinc-900 border-zinc-900 text-white'
+                        : 'bg-zinc-50 border-zinc-200 text-zinc-700 hover:bg-zinc-100'
                     }`}
                   >
                     <img src={pic.thumbUrl || pic.fileurl} alt="" className="w-4 h-4 object-contain" />
@@ -1124,38 +1114,37 @@ export const AssetManagerModal: React.FC = () => {
 
         {/* Tab 2: TextBox Generator */}
         {activeTab === 'textbox' && (
-          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto">
-            {/* Left Controls */}
+          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto bg-zinc-50/40">
             <div className="flex-1 flex flex-col gap-4">
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-1.5">텍스트 내용</label>
+                <label className="text-xs font-semibold text-zinc-600 block mb-1.5">텍스트 내용</label>
                 <textarea
                   rows={3}
                   value={textBoxContent}
                   onChange={(e) => setTextBoxContent(e.target.value)}
-                  className="w-full p-3 bg-slate-800/80 border border-white/10 rounded-xl text-slate-200 text-sm focus:outline-none focus:border-blue-500"
+                  className="w-full p-3 bg-white border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:outline-none focus:border-zinc-400"
                   placeholder="무대에 표시할 글자를 입력하세요..."
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">글자 크기 ({fontSize}px)</label>
+                  <label className="text-xs font-semibold text-zinc-600 block mb-1.5">글자 크기 ({fontSize}px)</label>
                   <input
                     type="range"
                     min={12}
                     max={72}
                     value={fontSize}
                     onChange={(e) => setFontSize(Number(e.target.value))}
-                    className="w-full accent-blue-500"
+                    className="w-full accent-zinc-900"
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">줄바꿈 허용</label>
+                  <label className="text-xs font-semibold text-zinc-600 block mb-1.5">줄바꿈 허용</label>
                   <button
                     onClick={() => setIsLineBreak(!isLineBreak)}
-                    className={`px-3 py-1.5 rounded-xl border text-xs font-medium w-full transition-colors ${
-                      isLineBreak ? 'bg-blue-600/20 border-blue-500 text-blue-400' : 'bg-slate-800 border-white/5 text-slate-400'
+                    className={`px-3 py-1.5 rounded-xl border text-xs font-medium w-full transition-colors cursor-pointer ${
+                      isLineBreak ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200 text-zinc-600'
                     }`}
                   >
                     {isLineBreak ? '여러 줄 입력' : '한 줄 입력'}
@@ -1165,29 +1154,29 @@ export const AssetManagerModal: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">글자 색상</label>
+                  <label className="text-xs font-semibold text-zinc-600 block mb-1.5">글자 색상</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="color"
                       value={textColor}
                       onChange={(e) => setTextColor(e.target.value)}
-                      className="w-9 h-9 rounded-lg bg-transparent cursor-pointer border border-white/10"
+                      className="w-9 h-9 rounded-lg bg-white cursor-pointer border border-zinc-200"
                     />
                     <input
                       type="text"
                       value={textColor}
                       onChange={(e) => setTextColor(e.target.value)}
-                      className="flex-1 px-3 py-1.5 bg-slate-800 border border-white/10 rounded-xl text-xs text-slate-300"
+                      className="flex-1 px-3 py-1.5 bg-white border border-zinc-200 rounded-xl text-xs text-zinc-800 font-mono"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-slate-400 block mb-1.5">배경 색상</label>
+                  <label className="text-xs font-semibold text-zinc-600 block mb-1.5">배경 색상</label>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setBgColor('transparent')}
-                      className={`px-3 py-2 rounded-xl text-xs border ${
-                        bgColor === 'transparent' ? 'bg-blue-600/20 border-blue-500 text-blue-400' : 'bg-slate-800 border-white/5 text-slate-400'
+                      className={`px-3 py-2 rounded-xl text-xs border cursor-pointer ${
+                        bgColor === 'transparent' ? 'bg-zinc-900 border-zinc-900 text-white' : 'bg-white border-zinc-200 text-zinc-600'
                       }`}
                     >
                       투명
@@ -1196,7 +1185,7 @@ export const AssetManagerModal: React.FC = () => {
                       type="color"
                       value={bgColor === 'transparent' ? '#ffffff' : bgColor}
                       onChange={(e) => setBgColor(e.target.value)}
-                      className="w-9 h-9 rounded-lg bg-transparent cursor-pointer border border-white/10"
+                      className="w-9 h-9 rounded-lg bg-white cursor-pointer border border-zinc-200"
                     />
                   </div>
                 </div>
@@ -1204,10 +1193,10 @@ export const AssetManagerModal: React.FC = () => {
             </div>
 
             {/* Right Live Preview */}
-            <div className="flex-1 flex flex-col items-center justify-center p-8 bg-slate-950/60 rounded-2xl border border-white/10">
-              <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">미리보기</span>
+            <div className="flex-1 flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-zinc-200">
+              <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider mb-4">미리보기</span>
               <div
-                className="p-6 rounded-xl max-w-full overflow-hidden text-center transition-all shadow-lg"
+                className="p-6 rounded-xl max-w-full overflow-hidden text-center transition-all border border-zinc-100"
                 style={{
                   fontSize: `${fontSize}px`,
                   color: textColor,
@@ -1223,55 +1212,54 @@ export const AssetManagerModal: React.FC = () => {
 
         {/* Tab 3: Direct Drawing Pad */}
         {activeTab === 'drawing' && (
-          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto">
-            {/* Toolbar */}
+          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto bg-zinc-50/40">
             <div className="w-full md:w-64 flex flex-col gap-4">
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-2">그리기 도구</label>
+                <label className="text-xs font-semibold text-zinc-600 block mb-2">그리기 도구</label>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => setDrawingTool('pen')}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors ${
-                      drawingTool === 'pen' ? 'bg-blue-600 text-white border-blue-500' : 'bg-slate-800 border-white/5 text-slate-300'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                      drawingTool === 'pen' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
                     <Paintbrush className="w-4 h-4" /> 펜
                   </button>
                   <button
                     onClick={() => setDrawingTool('eraser')}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors ${
-                      drawingTool === 'eraser' ? 'bg-blue-600 text-white border-blue-500' : 'bg-slate-800 border-white/5 text-slate-300'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                      drawingTool === 'eraser' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
                     <Eraser className="w-4 h-4" /> 지우개
                   </button>
                   <button
                     onClick={() => setDrawingTool('line')}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors ${
-                      drawingTool === 'line' ? 'bg-blue-600 text-white border-blue-500' : 'bg-slate-800 border-white/5 text-slate-300'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                      drawingTool === 'line' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
                     <Minus className="w-4 h-4" /> 직선
                   </button>
                   <button
                     onClick={() => setDrawingTool('rect')}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors ${
-                      drawingTool === 'rect' ? 'bg-blue-600 text-white border-blue-500' : 'bg-slate-800 border-white/5 text-slate-300'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                      drawingTool === 'rect' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
                     <Square className="w-4 h-4" /> 사각형
                   </button>
                   <button
                     onClick={() => setDrawingTool('circle')}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors ${
-                      drawingTool === 'circle' ? 'bg-blue-600 text-white border-blue-500' : 'bg-slate-800 border-white/5 text-slate-300'
+                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                      drawingTool === 'circle' ? 'bg-zinc-900 text-white border-zinc-900' : 'bg-white border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
                     <Circle className="w-4 h-4" /> 원
                   </button>
                   <button
                     onClick={handleClearCanvas}
-                    className="flex items-center gap-2 p-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs font-medium hover:bg-rose-500/20"
+                    className="flex items-center gap-2 p-2.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-600 text-xs font-medium hover:bg-rose-100 cursor-pointer"
                   >
                     <RotateCcw className="w-4 h-4" /> 전체 지우기
                   </button>
@@ -1279,26 +1267,26 @@ export const AssetManagerModal: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-1.5">선 굵기 ({brushSize}px)</label>
+                <label className="text-xs font-semibold text-zinc-600 block mb-1.5">선 굵기 ({brushSize}px)</label>
                 <input
                   type="range"
                   min={1}
                   max={40}
                   value={brushSize}
                   onChange={(e) => setBrushSize(Number(e.target.value))}
-                  className="w-full accent-blue-500"
+                  className="w-full accent-zinc-900"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-400 block mb-1.5">색상 팔레트</label>
+                <label className="text-xs font-semibold text-zinc-600 block mb-1.5">색상 팔레트</label>
                 <div className="flex flex-wrap gap-2 mb-2">
                   {['#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#ffffff', '#000000'].map((c) => (
                     <button
                       key={c}
                       onClick={() => setBrushColor(c)}
-                      className={`w-7 h-7 rounded-full border-2 transition-transform active:scale-95 ${
-                        brushColor === c ? 'border-white scale-110 shadow-lg' : 'border-transparent'
+                      className={`w-7 h-7 rounded-full border transition-transform cursor-pointer ${
+                        brushColor === c ? 'border-zinc-900 ring-2 ring-zinc-900/20 scale-110' : 'border-zinc-300'
                       }`}
                       style={{ backgroundColor: c }}
                     />
@@ -1309,15 +1297,14 @@ export const AssetManagerModal: React.FC = () => {
                     type="color"
                     value={brushColor}
                     onChange={(e) => setBrushColor(e.target.value)}
-                    className="w-8 h-8 rounded-lg bg-transparent cursor-pointer border border-white/10"
+                    className="w-8 h-8 rounded-lg bg-white cursor-pointer border border-zinc-200"
                   />
-                  <span className="text-xs text-slate-400 font-mono">{brushColor}</span>
+                  <span className="text-xs text-zinc-500 font-mono">{brushColor}</span>
                 </div>
               </div>
             </div>
 
-            {/* Canvas Area */}
-            <div className="flex-1 flex flex-col items-center justify-center p-4 bg-slate-950/80 rounded-2xl border border-white/10 overflow-hidden">
+            <div className="flex-1 flex flex-col items-center justify-center p-4 bg-white rounded-2xl border border-zinc-200 overflow-hidden">
               <canvas
                 ref={canvasRef}
                 width={500}
@@ -1326,9 +1313,9 @@ export const AssetManagerModal: React.FC = () => {
                 onMouseMove={handleCanvasMouseMove}
                 onMouseUp={handleCanvasMouseUp}
                 onMouseLeave={handleCanvasMouseUp}
-                className="bg-slate-900 border border-white/10 rounded-xl cursor-crosshair shadow-2xl"
+                className="bg-zinc-50 border border-zinc-200 rounded-xl cursor-crosshair shadow-inner"
               />
-              <span className="text-[11px] text-slate-500 mt-2">
+              <span className="text-[11px] text-zinc-400 mt-2">
                 마우스로 그림을 자유롭게 그리고 무대에 즉시 추가할 수 있습니다.
               </span>
             </div>
@@ -1337,7 +1324,7 @@ export const AssetManagerModal: React.FC = () => {
 
         {/* Tab 4: File Upload (Image / Audio) */}
         {activeTab === 'upload' && (
-          <div className="flex-1 flex flex-col items-center justify-center p-8 overflow-y-auto">
+          <div className="flex-1 flex flex-col items-center justify-center p-8 overflow-y-auto bg-zinc-50/40">
             <input
               ref={fileInputRef}
               type="file"
@@ -1360,31 +1347,31 @@ export const AssetManagerModal: React.FC = () => {
                 onClick={() => fileInputRef.current?.click()}
                 className={`flex flex-col items-center justify-center w-full max-w-xl p-12 rounded-2xl border-2 border-dashed transition-all cursor-pointer ${
                   isDraggingOver
-                    ? 'border-blue-500 bg-blue-500/10 scale-102'
-                    : 'border-white/10 bg-slate-800/40 hover:bg-slate-800/80 hover:border-white/20'
+                    ? 'border-blue-500 bg-blue-50/50'
+                    : 'border-zinc-300 bg-white hover:border-zinc-400'
                 }`}
               >
-                <div className="p-4 rounded-full bg-blue-500/10 text-blue-400 mb-4">
-                  <Upload className="w-10 h-10" />
+                <div className="p-4 rounded-full bg-zinc-100 text-zinc-600 mb-4">
+                  <Upload className="w-8 h-8" />
                 </div>
-                <h3 className="text-base font-semibold text-white mb-1">
+                <h3 className="text-sm font-semibold text-zinc-900 mb-1">
                   클릭하거나 파일을 드래그하여 업로드하세요
                 </h3>
-                <p className="text-xs text-slate-400 mb-4">
+                <p className="text-xs text-zinc-500 mb-4">
                   지원 형식: 이미지 (PNG, JPG, SVG, WebP, GIF) · 오디오 (MP3, WAV, OGG)
                 </p>
-                <span className="px-3 py-1.5 rounded-xl bg-blue-600 text-xs font-medium text-white shadow-lg shadow-blue-500/20">
+                <span className="px-3.5 py-1.5 rounded-lg bg-zinc-900 text-xs font-medium text-white">
                   내 컴퓨터에서 파일 찾기
                 </span>
               </div>
             ) : (
-              <div className="flex flex-col items-center p-6 bg-slate-800/60 rounded-2xl border border-white/10 max-w-md w-full">
-                <div className="relative w-48 h-48 flex items-center justify-center p-4 bg-slate-900 rounded-xl border border-white/5 mb-4">
+              <div className="flex flex-col items-center p-6 bg-white rounded-2xl border border-zinc-200 max-w-md w-full shadow-2xs">
+                <div className="relative w-48 h-48 flex items-center justify-center p-4 bg-zinc-50 rounded-xl border border-zinc-200 mb-4">
                   {uploadedMediaType === 'image' ? (
                     <img src={uploadedPreview} alt="Preview" className="max-w-full max-h-full object-contain" />
                   ) : (
-                    <div className="flex flex-col items-center gap-2 text-sky-400">
-                      <Volume2 className="w-16 h-16 animate-pulse" />
+                    <div className="flex flex-col items-center gap-2 text-zinc-700">
+                      <Volume2 className="w-12 h-12" />
                       <audio controls src={uploadedPreview} className="w-40 mt-2" />
                     </div>
                   )}
@@ -1392,7 +1379,7 @@ export const AssetManagerModal: React.FC = () => {
 
                 <div className="w-full space-y-3">
                   <div>
-                    <label className="text-xs font-semibold text-slate-400 block mb-1">에셋 이름</label>
+                    <label className="text-xs font-semibold text-zinc-600 block mb-1">에셋 이름</label>
                     <input
                       type="text"
                       value={uploadedName}
@@ -1400,11 +1387,11 @@ export const AssetManagerModal: React.FC = () => {
                         setUploadedName(e.target.value);
                         setObjName(e.target.value);
                       }}
-                      className="w-full px-3 py-1.5 bg-slate-900 border border-white/10 rounded-xl text-sm text-slate-200"
+                      className="w-full px-3 py-1.5 bg-white border border-zinc-200 rounded-lg text-sm text-zinc-900"
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-xs text-slate-400 bg-slate-900/60 p-2.5 rounded-xl">
+                  <div className="flex items-center justify-between text-xs text-zinc-500 bg-zinc-50 p-2.5 rounded-lg border border-zinc-200">
                     <span>
                       {uploadedMediaType === 'image'
                         ? `해상도: ${uploadedDimension?.width || 0} × ${uploadedDimension?.height || 0} px`
@@ -1416,7 +1403,7 @@ export const AssetManagerModal: React.FC = () => {
                         setUploadedPreview(null);
                         setUploadedMediaType(null);
                       }}
-                      className="text-rose-400 hover:text-rose-300 font-medium"
+                      className="text-rose-600 hover:text-rose-700 font-medium cursor-pointer"
                     >
                       다시 선택
                     </button>
@@ -1429,36 +1416,34 @@ export const AssetManagerModal: React.FC = () => {
 
         {/* Tab 5: Expansion & AI Utilize Block Cards */}
         {activeTab === 'expansion' && (
-          <div className="flex-1 flex flex-col min-h-0">
-            {/* Filter buttons */}
-            <div className="flex items-center gap-2 px-6 py-3 border-b border-white/5 bg-slate-900/40">
+          <div className="flex-1 flex flex-col min-h-0 bg-zinc-50/40">
+            <div className="flex items-center gap-2 px-6 py-3 border-b border-zinc-200 bg-white">
               <button
                 onClick={() => setExpansionFilter('all')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                  expansionFilter === 'all' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  expansionFilter === 'all' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 전체 블록
               </button>
               <button
                 onClick={() => setExpansionFilter('expansion')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                  expansionFilter === 'expansion' ? 'bg-purple-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  expansionFilter === 'expansion' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 확장 블록 ({EXPANSION_BLOCK_CATALOG.length})
               </button>
               <button
                 onClick={() => setExpansionFilter('aiUtilize')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-colors ${
-                  expansionFilter === 'aiUtilize' ? 'bg-cyan-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  expansionFilter === 'aiUtilize' ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-600 hover:text-zinc-900'
                 }`}
               >
                 인공지능 블록 ({AI_UTILIZE_BLOCK_CATALOG.length})
               </button>
             </div>
 
-            {/* Cards Grid */}
             <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {[
                 ...(expansionFilter !== 'aiUtilize' ? EXPANSION_BLOCK_CATALOG : []),
@@ -1468,42 +1453,36 @@ export const AssetManagerModal: React.FC = () => {
                 return (
                   <div
                     key={item.id}
-                    className={`flex flex-col justify-between p-5 rounded-2xl border transition-all ${
+                    className={`flex flex-col justify-between p-5 rounded-xl border transition-all ${
                       isActive
-                        ? 'bg-emerald-950/20 border-emerald-500/50 shadow-lg shadow-emerald-500/5 ring-1 ring-emerald-500/30'
-                        : 'bg-slate-800/40 border-white/5 hover:bg-slate-800/70 hover:border-white/10'
+                        ? 'bg-emerald-50/60 border-emerald-400'
+                        : 'bg-white border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span
-                          className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
-                            item.category === 'expansion'
-                              ? 'bg-purple-500/10 border-purple-500/30 text-purple-400'
-                              : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-400'
-                          }`}
-                        >
+                      <div className="flex items-center justify-between mb-2.5">
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 border border-zinc-200">
                           {item.badge}
                         </span>
                         {isActive && (
-                          <span className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
+                          <span className="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
                             <CheckCircle2 className="w-3.5 h-3.5" /> 사용 중
                           </span>
                         )}
                       </div>
 
-                      <h4 className="text-base font-bold text-white mb-1.5">{item.title}</h4>
-                      <p className="text-xs text-slate-400 leading-relaxed mb-4">{item.description}</p>
+                      <h4 className="text-sm font-semibold text-zinc-900 mb-1">{item.title}</h4>
+                      <p className="text-xs text-zinc-500 leading-relaxed mb-4">{item.description}</p>
                     </div>
 
-                    <div className="pt-3 border-t border-white/5 flex items-center justify-between">
-                      <span className="text-[11px] text-slate-500">{item.blocks.length}개 블록 포함</span>
+                    <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
+                      <span className="text-[11px] text-zinc-400">{item.blocks.length}개 블록 포함</span>
                       <button
                         onClick={() => handleToggleBlock(item)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+                        className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                           isActive
-                            ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 hover:bg-emerald-500'
-                            : 'bg-blue-600 text-white shadow-lg shadow-blue-600/20 hover:bg-blue-500'
+                            ? 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            : 'bg-zinc-900 text-white hover:bg-zinc-800'
                         }`}
                       >
                         {isActive ? '해제하기' : '+ 블록 추가'}
@@ -1518,10 +1497,9 @@ export const AssetManagerModal: React.FC = () => {
 
         {/* Tab 6: Data Table Presets */}
         {activeTab === 'table' && (
-          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto">
-            {/* Left list of presets */}
+          <div className="flex-1 flex flex-col md:flex-row p-6 gap-6 overflow-y-auto bg-zinc-50/40">
             <div className="w-full md:w-80 flex flex-col gap-3">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">추천 데이터 테이블</span>
+              <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">추천 데이터 테이블</span>
               {BUILT_IN_DATA_TABLES.map((table) => {
                 const isSelected = selectedTablePreset.id === table.id;
                 return (
@@ -1530,13 +1508,13 @@ export const AssetManagerModal: React.FC = () => {
                     onClick={() => setSelectedTablePreset(table)}
                     className={`p-4 rounded-xl border cursor-pointer transition-all ${
                       isSelected
-                        ? 'bg-blue-600/20 border-blue-500 ring-1 ring-blue-500/30'
-                        : 'bg-slate-800/40 border-white/5 hover:bg-slate-800 hover:border-white/10'
+                        ? 'bg-blue-50/60 border-blue-500 ring-1 ring-blue-500/20'
+                        : 'bg-white border-zinc-200 hover:border-zinc-300'
                     }`}
                   >
-                    <h4 className="text-sm font-bold text-white mb-1">{table.name}</h4>
-                    <p className="text-xs text-slate-400 mb-2">{table.description}</p>
-                    <span className="text-[11px] text-sky-400">
+                    <h4 className="text-sm font-semibold text-zinc-900 mb-1">{table.name}</h4>
+                    <p className="text-xs text-zinc-500 mb-2">{table.description}</p>
+                    <span className="text-[11px] text-zinc-400">
                       컬럼 {table.fields.length}개 · 행 {table.data.length}개
                     </span>
                   </div>
@@ -1544,29 +1522,28 @@ export const AssetManagerModal: React.FC = () => {
               })}
             </div>
 
-            {/* Right Table Preview */}
-            <div className="flex-1 flex flex-col p-5 bg-slate-950/60 rounded-2xl border border-white/10 overflow-hidden">
+            <div className="flex-1 flex flex-col p-5 bg-white rounded-2xl border border-zinc-200 overflow-hidden">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-base font-bold text-white">{selectedTablePreset.name}</h3>
-                  <p className="text-xs text-slate-400">{selectedTablePreset.description}</p>
+                  <h3 className="text-sm font-semibold text-zinc-900">{selectedTablePreset.name}</h3>
+                  <p className="text-xs text-zinc-500">{selectedTablePreset.description}</p>
                 </div>
               </div>
 
-              <div className="flex-1 overflow-auto rounded-xl border border-white/5">
+              <div className="flex-1 overflow-auto rounded-xl border border-zinc-200">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-800 text-slate-300 font-semibold sticky top-0">
+                  <thead className="bg-zinc-50 text-zinc-600 font-semibold sticky top-0">
                     <tr>
                       {selectedTablePreset.fields.map((f, i) => (
-                        <th key={i} className="px-4 py-2.5 border-b border-white/10 whitespace-nowrap">
+                        <th key={i} className="px-4 py-2.5 border-b border-zinc-200 whitespace-nowrap">
                           {f}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 text-slate-300">
+                  <tbody className="divide-y divide-zinc-100 text-zinc-700">
                     {selectedTablePreset.data.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-slate-900/50">
+                      <tr key={rIdx} className="hover:bg-zinc-50">
                         {row.map((val, cIdx) => (
                           <td key={cIdx} className="px-4 py-2 whitespace-nowrap">
                             {val}
@@ -1582,47 +1559,45 @@ export const AssetManagerModal: React.FC = () => {
         )}
 
         {/* Bottom Common Action Bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-slate-900/80 backdrop-blur-md">
-          {/* Coordinate & Name inputs */}
+        <div className="flex items-center justify-between px-6 py-3.5 border-t border-zinc-200 bg-white">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400">이름:</span>
+              <span className="text-xs text-zinc-500">이름:</span>
               <input
                 type="text"
                 value={objName}
                 onChange={(e) => setObjName(e.target.value)}
-                className="w-32 px-2.5 py-1 bg-slate-800 border border-white/10 rounded-lg text-xs text-slate-200"
+                className="w-32 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:outline-none focus:border-zinc-400"
               />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-slate-400">X:</span>
+              <span className="text-xs text-zinc-500">X:</span>
               <input
                 type="number"
                 value={posX}
                 onChange={(e) => setPosX(Number(e.target.value))}
-                className="w-16 px-2.5 py-1 bg-slate-800 border border-white/10 rounded-lg text-xs text-slate-200"
+                className="w-16 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:outline-none focus:border-zinc-400"
               />
-              <span className="text-xs text-slate-400">Y:</span>
+              <span className="text-xs text-zinc-500">Y:</span>
               <input
                 type="number"
                 value={posY}
                 onChange={(e) => setPosY(Number(e.target.value))}
-                className="w-16 px-2.5 py-1 bg-slate-800 border border-white/10 rounded-lg text-xs text-slate-200"
+                className="w-16 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-lg text-xs text-zinc-900 focus:outline-none focus:border-zinc-400"
               />
             </div>
           </div>
 
-          {/* Action buttons */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
               onClick={handleClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+              className="px-4 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 transition-colors cursor-pointer"
             >
               취소
             </button>
             <button
               onClick={handleConfirmAdd}
-              className="flex items-center gap-2 px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all active:scale-98"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium transition-colors cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>무대에 추가하기</span>

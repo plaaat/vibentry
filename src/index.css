@@ -6,13 +6,15 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Nanum Gothic", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   user-select: none;
-  background-color: #020617; /* slate-950 */
-  color: #f8fafc;
+  background-color: #f4f4f5; /* zinc-100 */
+  color: #18181b; /* zinc-900 */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbars */
+/* Clean studio scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -21,212 +23,125 @@ html, body, #root {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(24, 24, 27, 0.16);
   border-radius: 9999px;
-  transition: background 0.2s ease;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(24, 24, 27, 0.3);
 }
 
-/* Entry overrides to fit perfectly inside our container */
-.entry-workspace-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background-color: #090d16;
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
-
-.entry-workspace-container .entry {
-  position: absolute !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100% !important;
-  height: 100% !important;
-  background-color: #090d16 !important;
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* ==========================================================================
-   EntryJS Dark Theme Polish (Tabs, Canvas Chrome, Object List, Block Palette)
+   EntryJS Studio Integration & Layout Fixes
    ========================================================================== */
 
-/* 1. Playground & Workspace Dark Canvas */
-.entryPlayground {
-  background-color: #0b0f19 !important;
-  border-color: rgba(255, 255, 255, 0.08) !important;
+.entry-workspace-container {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f4f4f5;
 }
 
-.entryWorkspace {
-  background-color: #090d16 !important;
+/* Override Entry's 1024px min-width so split-pane resizing never clips the block board */
+.entry-workspace-container .entry {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  background-color: #f4f4f5 !important;
 }
 
-/* SVG background grid / board styling */
-.entryWorkspace svg {
-  background-color: #090d16 !important;
+/* Hide Entry's built-in purple/blue scene bar so our unified React Scene Strip is the single source of truth */
+.entryTopFloatingView {
+  display: none !important;
 }
 
-/* 2. Top Tabs (Block / Picture / Sound / Variable) */
-.entryTabList {
-  background-color: #0d121f !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-  display: flex !important;
-  align-items: center !important;
-  padding: 4px 8px !important;
-  gap: 4px !important;
-}
-
-.entryTabItem {
-  background-color: transparent !important;
-  color: #94a3b8 !important; /* slate-400 */
-  border: 1px solid transparent !important;
-  border-radius: 8px !important;
-  padding: 6px 14px !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  transition: all 0.15s ease !important;
-}
-
-.entryTabItem:hover {
-  background-color: rgba(255, 255, 255, 0.05) !important;
-  color: #e2e8f0 !important;
-}
-
-.entryTabItem.selected,
-.entryTabItemActive {
-  background-color: rgba(99, 102, 241, 0.18) !important;
-  color: #a5b4fc !important; /* indigo-300 */
-  border: 1px solid rgba(99, 102, 241, 0.4) !important;
-  box-shadow: 0 0 12px rgba(99, 102, 241, 0.15) !important;
-}
-
-/* 3. Stage / Canvas Chrome (Engine Container) */
+/* Reclaim the 38px top space vacated by .entryTopFloatingView */
 .engineContainer {
-  background-color: #090d16 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-  padding: 8px !important;
+  padding: 8px 10px 8px 10px !important;
+  background-color: #f4f4f5 !important;
 }
 
-.entryEngineWorkspace {
-  background-color: #0b0f19 !important;
-  border-radius: 12px !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5) !important;
+.entryPlaygroundWorkspace {
+  background-color: #ffffff !important;
 }
 
-.entryCanvas {
+.entryPlaygroundTabWorkspace {
+  top: 8px !important;
+  background-color: #ffffff !important;
+}
+
+.entryPlaygroundCodeWorkspace,
+.entryPlaygroundPictureWorkspace,
+.entryPlaygroundTextWorkspace,
+.entryPlaygroundSoundWorkspace,
+.entryPlaygroundTableWorkspace {
+  top: 42px !important;
+}
+
+.entryPlaygroundBackPackView,
+.entryPlaygroundCurtainWorkspace {
+  top: 0 !important;
+}
+
+/* Harmonize EntryJS workspace palette into crisp neutral Studio Light tones */
+.entryCategoryListWorkspace {
+  background-color: #f4f4f5 !important;
+}
+
+.entryCategoryListWorkspace:before {
+  border-color: #e4e4e7 !important;
+}
+
+.entryCategoryListWorkspace li {
+  background-color: #f4f4f5 !important;
+}
+
+.entryBlockMenuWorkspace {
+  background-color: #fafafa !important;
+  border-right: 1px solid #e4e4e7 !important;
+}
+
+.entryWorkspaceBoard {
+  border-color: #e4e4e7 !important;
+}
+
+.entryCanvasWorkspace {
+  border-color: #e4e4e7 !important;
+}
+
+.entryContainerWorkspace {
+  background-color: #ffffff !important;
+  border-radius: 0 0 8px 8px !important;
+  border: 1px solid #e4e4e7 !important;
+  border-top: 0 !important;
+}
+
+.entryContainerWorkspace .simplebar-scrollbar:before {
+  background-color: rgba(24, 24, 27, 0.2) !important;
+}
+
+.entryAddObjectWorkspace {
   border-radius: 8px !important;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px -4px rgba(0, 0, 0, 0.6) !important;
-}
-
-/* 4. Object List Sidebar (Bottom Left Canvas List) */
-.entryObjectListWorkspace {
-  background-color: #0d121f !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.entryObjectList {
-  background-color: transparent !important;
-}
-
-.entryObjectListItem {
-  background-color: rgba(255, 255, 255, 0.03) !important;
-  border: 1px solid rgba(255, 255, 255, 0.06) !important;
-  border-radius: 8px !important;
-  color: #cbd5e1 !important;
-  margin: 4px 6px !important;
+  background-color: #fafafa !important;
+  border: 1.5px dashed #d4d4d8 !important;
+  color: #52525b !important;
+  font-size: 13px !important;
   transition: all 0.15s ease !important;
 }
 
-.entryObjectListItem:hover {
-  background-color: rgba(255, 255, 255, 0.07) !important;
-  border-color: rgba(255, 255, 255, 0.15) !important;
-  transform: translateY(-1px);
-}
-
-.entryObjectListItem.selected,
-.entryObjectSelected {
-  background-color: rgba(99, 102, 241, 0.15) !important;
-  border-color: rgba(99, 102, 241, 0.5) !important;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.2) !important;
-  color: #ffffff !important;
-}
-
-/* 5. Block Category Palette (Left Sidebar in Workspace) */
-.entryCategoryList {
-  background-color: #0b0f19 !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
-}
-
-.entryCategoryListElement {
-  border-radius: 8px !important;
-  margin: 3px 4px !important;
-  color: #94a3b8 !important;
-  transition: all 0.15s ease !important;
-}
-
-.entryCategoryListElement:hover {
-  background-color: rgba(255, 255, 255, 0.06) !important;
-  color: #f1f5f9 !important;
-}
-
-.entryCategoryListElement.selected {
-  background-color: rgba(255, 255, 255, 0.1) !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
-}
-
-/* 6. Simplebar Scrollbars inside Entry */
-.simplebar-track .simplebar-scrollbar:before {
-  background: rgba(148, 163, 184, 0.3) !important;
-  border-radius: 9999px !important;
-}
-
-.simplebar-track .simplebar-scrollbar.simplebar-visible:before {
-  opacity: 0.8 !important;
-}
-
-/* 7. Tooltip & Floating Popovers */
-.entryTooltip {
-  background-color: #0f172a !important;
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
-  color: #f8fafc !important;
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 1px 1px rgba(255, 255, 255, 0.08) !important;
-  border-radius: 8px !important;
-  font-size: 11px !important;
-  padding: 6px 10px !important;
-}
-
-/* Glassmorphism utility helpers */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.glass-pill {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Shimmer animation */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.animate-shimmer {
-  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
+.entryAddObjectWorkspace:hover {
+  background-color: #f4f4f5 !important;
+  border-color: #a1a1aa !important;
+  color: #18181b !important;
 }

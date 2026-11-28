@@ -11,12 +11,10 @@
       }
     </script>
     <base href="./" />
-    <!-- Entry Styles -->
-    <link rel="stylesheet" href="./entryjs/dist/entry.css" />
-    <link rel="stylesheet" href="./entryjs/dist/entry-tool.css" />
-    <link rel="stylesheet" href="./entryjs/vendor/entry-lms.css" />
+    <!-- Entry Styles (wrapped in @layer entryjs via static stylesheet so Tailwind v4 @layer utilities take precedence) -->
+    <link rel="stylesheet" href="./entryjs-layered.css" />
   </head>
-  <body class="bg-slate-900 text-slate-100 antialiased h-screen w-screen overflow-hidden">
+  <body class="bg-zinc-100 text-zinc-900 antialiased h-screen w-screen overflow-hidden">
     <div id="root" class="h-full w-full"></div>
     <script>
       (function() {
