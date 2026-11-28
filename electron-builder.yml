@@ -9,6 +9,8 @@ files:
   - dist/**/*
   - dist-electron/**/*
   - build/**/*
+  - LICENSE
+  - NOTICE
   - package.json
   - "!node_modules/**/*"
   - "!**/*.map"

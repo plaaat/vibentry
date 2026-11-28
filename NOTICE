@@ -1,0 +1,58 @@
+Vibentry
+Copyright 2025-2026 Vibentry Contributors (https://github.com/plaaat/vibentry)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+------------------------------------------------------------------------
+Integration & Notice Statement (Apache License 2.0, Section 4)
+------------------------------------------------------------------------
+- Vibentry embeds unmodified EntryJS runtime bundles (`public/entryjs/dist/*`)
+  from `@entrylabs/entry` and wraps styling externally via
+  `public/entryjs-layered.css` and `src/` / `electron/` integration code.
+- Vibentry is an independent educational IDE project and is not affiliated with
+  or endorsed by Entry Korea / NAVER Connect Foundation.
+
+========================================================================
+EntryJS Attribution Notice (from @entrylabs/entry/NOTICE & COPYING)
+========================================================================
+EntryJS
+Copyright 2015 Entry Labs
+Copyright Entry Korea corp and other contributors
+https://github.com/entrylabs/entryjs
+Licensed under the Apache License, Version 2.0
+
+EntryJS project contains subcomponents with separate copyright notices and
+license terms. Your use of the source code for these subcomponents is subject
+to the terms and conditions of the following licenses:
+
+1. Blockly (https://github.com/google/blockly)
+   Visual Blocks Editor
+   Copyright 2011 Google Inc.
+   https://developers.google.com/blockly/
+   Licensed under the Apache License, Version 2.0
+
+2. Collision-Detection-for-EaselJS (https://github.com/olsn/Collision-Detection-for-EaselJS)
+   Copyright (c) 2013 Olaf Horstmann
+   Licensed under the MIT License
+
+3. CanvasInput (https://github.com/goldfire/CanvasInput)
+   CanvasInput v1.2.1
+   (c) 2013-2015, James Simpson of GoldFire Studios
+   Licensed under the MIT License
+
+4. Context.js (https://github.com/jakiestfu/Context.js)
+   Copyright Jacob Kelley (Modified by Joshua Christman)
+   Licensed under the MIT License
+
+See `public/entryjs/NOTICE`, `public/entryjs/COPYING`, and `LICENSE` for the
+complete verbatim notices and license texts.

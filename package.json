@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "2022 개정 교육과정 초등 5~6학년 실과 SW·AI 교육용 엔트리 AI 바이브코딩 IDE",
   "author": "Vibentry",
+  "license": "Apache-2.0",
   "type": "module",
   "main": "dist-electron/main.js",
   "scripts": {

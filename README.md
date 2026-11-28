@@ -88,13 +88,14 @@ pnpm exec tsx test_electron.ts
 
 ### Vibentry 프로젝트
 - **저장소**: [https://github.com/plaaat/vibentry](https://github.com/plaaat/vibentry)
-- **저작권 안내**: 본 저장소의 Vibentry 애플리케이션 소스 코드(`src/`, `electron/`, `scripts/`)는 교육·연구 목적의 프로젝트로 작성되었습니다.
+- **라이선스**: **Apache License 2.0** (자세한 전문은 루트 [LICENSE](./LICENSE) 및 [NOTICE](./NOTICE) 파일 참고)
 
 ### 기반 엔진: EntryJS
 - **프로젝트**: [EntryJS (`@entrylabs/entry`)](https://github.com/entrylabs/entryjs) · 공식 사이트: [https://playentry.org](https://playentry.org)
-- **저작권**: `Copyright © Entry Korea corp and other contributors`
+- **저작권**: `Copyright 2015 Entry Labs` · `Copyright © Entry Korea corp and other contributors`
 - **라이선스**: **Apache License 2.0**
-- 본 프로젝트에 포함된 `public/entryjs/` 정적 런타임·이미지와 `@entrylabs/entry` 패키지에는 원저작권자의 저작권 및 Apache License 2.0 조건이 적용됩니다. Vibentry는 Entry Korea(네이버 커넥트재단)의 공식 제품이나 제휴 프로젝트가 아닙니다.
+- Apache License 2.0 제4조에 따라 `public/entryjs/` 내부에 원저작권자의 [`LICENSE`](./public/entryjs/LICENSE), [`NOTICE`](./public/entryjs/NOTICE), [`COPYING`](./public/entryjs/COPYING) 전문을 함께 배포하며, `EntryJS` 하위 구성요소(`Blockly`, `Collision-Detection-for-EaselJS`, `CanvasInput`, `Context.js`)의 귀속 고지를 루트 [NOTICE](./NOTICE) 및 앱 내 `정보 · 저작권` 창에도 보존했습니다.
+- `public/entryjs/dist/` 번들은 원본 수정 없이 그대로 사용하며, 스타일 레이어링 및 IDE 기능은 `public/entryjs-layered.css`, `src/`, `electron/`에 별도 구현했습니다. Vibentry는 Entry Korea(네이버 커넥트재단)의 공식 제품이나 제휴 프로젝트가 아닙니다.
 
 ### 주요 포함 오픈소스 라이브러리
 | 라이브러리 | 용도 | 라이선스 | 저장소 / 출처 |

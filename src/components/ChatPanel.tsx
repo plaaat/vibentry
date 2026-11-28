@@ -1997,8 +1997,11 @@ export const ChatPanel: React.FC = () => {
                       <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56 0-.28-.01-1.01-.02-1.99-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
                     </svg>
                     <div className="min-w-0">
-                      <div className="font-semibold text-zinc-900">
-                        plaaat / vibentry
+                      <div className="font-semibold text-zinc-900 flex items-center gap-1.5">
+                        <span>plaaat / vibentry</span>
+                        <span className="px-1.5 py-0.2 rounded bg-zinc-200/70 text-zinc-700 text-[10px] font-medium">
+                          Apache-2.0
+                        </span>
                       </div>
                       <div className="text-[11px] text-zinc-500 truncate">
                         https://github.com/plaaat/vibentry
@@ -2013,7 +2016,7 @@ export const ChatPanel: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center gap-1.5 text-[11px] font-semibold text-zinc-500 uppercase tracking-wide">
                   <Scale className="w-3.5 h-3.5" />
-                  <span>오픈소스 및 저작권 고지</span>
+                  <span>오픈소스 및 저작권 고지 (NOTICE)</span>
                 </div>
                 <div className="rounded-xl border border-zinc-200 bg-white p-3 space-y-2.5">
                   <div>
@@ -2026,7 +2029,10 @@ export const ChatPanel: React.FC = () => {
                       </span>
                     </div>
                     <p className="text-[11px] text-zinc-500 mt-0.5">
-                      Copyright © Entry Korea corp and other contributors
+                      Copyright 2015 Entry Labs · Entry Korea corp and other contributors
+                    </p>
+                    <p className="text-[10.5px] text-zinc-400 mt-0.5 leading-relaxed">
+                      포함된 EntryJS 하위 구성요소: Google Blockly (Apache-2.0), Collision-Detection-for-EaselJS (MIT), CanvasInput (MIT), Context.js (MIT)
                     </p>
                     <div className="flex flex-wrap items-center gap-3 mt-1.5">
                       <a
@@ -2051,8 +2057,8 @@ export const ChatPanel: React.FC = () => {
                   </div>
 
                   <div className="border-t border-zinc-100 pt-2 text-[11px] text-zinc-500 leading-relaxed">
-                    <span className="font-medium text-zinc-700">포함된 주요 오픈소스:</span>{' '}
-                    React (MIT), Vite (MIT), Electron (MIT), Zustand (MIT), Tailwind CSS (MIT), Lucide Icons (ISC), fflate (MIT)
+                    <span className="font-medium text-zinc-700">기타 포함 오픈소스:</span>{' '}
+                    @entrylabs/tool (MIT), React (MIT), Vite (MIT), Electron (MIT), Zustand (MIT), Tailwind CSS (MIT), Lucide Icons (ISC), fflate (MIT)
                   </div>
                 </div>
               </div>
